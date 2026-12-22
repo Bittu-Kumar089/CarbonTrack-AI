@@ -10,13 +10,13 @@ API_URL = os.getenv("API_URL", "http://127.0.0.1:8010")
 
 st.set_page_config(
     page_title="CarbonTrack AI",
-    page_icon="🌱",
+    page_icon="\U0001F331",
     layout="wide"
 )
 
 # ---------------- PAGE HEADER ----------------
 
-st.title("🌱 CarbonTrack AI")
+st.title("CarbonTrack AI")
 st.subheader("Carbon Emissions Reporting Platform")
 
 st.write(
@@ -38,7 +38,7 @@ def get_api_data(endpoint):
 try:
     health = get_api_data("/health")
     summary = get_api_data("/api/summary")
-    hotspots = get_api_data("/api/analytics/hotspots?limit=10")
+    hotspots = get_api_data("/api/analytics/hotspots?limit=100")
     monthly = get_api_data("/api/analytics/monthly-trend")
     intensity = get_api_data("/api/analytics/emission-intensity")
     yoy = get_api_data("/api/analytics/year-over-year")
@@ -198,6 +198,118 @@ with scope2_tab:
         "/api/emissions/scope-2"
     )
 
+# ---------------- BUSINESS METRICS FORM ----------------
+
+st.divider()
+st.header("Business Metrics Submission")
+
+st.write(
+    "Submit business output or operational metrics. "
+    "These records can support future emission-intensity analysis "
+    "after their units and reporting periods are validated."
+)
+
+with st.form(key="business_metrics_form"):
+
+    metric_name = st.text_input(
+        "Metric Name",
+        placeholder="Example: Production Output"
+    )
+
+    metric_value = st.number_input(
+        "Metric Value",
+        min_value=0.0,
+        value=0.0,
+        step=1.0
+    )
+
+    metric_unit = st.text_input(
+        "Metric Unit",
+        placeholder="Example: tonnes, units, INR"
+    )
+
+    period_label = st.text_input(
+        "Reporting Period",
+        placeholder="Example: December 2026"
+    )
+
+    metric_date = st.date_input(
+        "Metric Date"
+    )
+
+    location = st.text_input(
+        "Location",
+        placeholder="Example: Factory A"
+    )
+
+    submitted = st.form_submit_button(
+        "Submit Business Metric",
+        type="primary"
+    )
+
+    if submitted:
+
+        if not metric_name.strip():
+            st.error("Please enter a metric name.")
+
+        elif not metric_unit.strip():
+            st.error("Please enter a metric unit.")
+
+        elif not period_label.strip():
+            st.error("Please enter the reporting period.")
+
+        else:
+
+            payload = {
+                "metric_name": metric_name.strip(),
+                "metric_value": metric_value,
+                "metric_unit": metric_unit.strip(),
+                "period_label": period_label.strip(),
+                "metric_date": str(metric_date),
+                "location": location.strip() or None,
+                "actor": "frontend_user"
+            }
+
+            try:
+                response = requests.post(
+                    f"{API_URL}/api/business-metrics",
+                    json=payload,
+                    timeout=15
+                )
+
+                if response.status_code in (200, 201):
+
+                    result = response.json()
+
+                    st.success(result["message"])
+
+                    st.write(
+                        f"**Metric ID:** {result['metric_id']}"
+                    )
+
+                    st.write(
+                        f"**Metric Name:** {result['metric_name']}"
+                    )
+
+                    st.info(
+                        "Business metric saved. Its suitability for "
+                        "emission-intensity calculations still requires "
+                        "validation against emissions and reporting periods."
+                    )
+
+                else:
+                    st.error(
+                        f"Submission failed ({response.status_code}): "
+                        f"{response.text}"
+                    )
+
+            except requests.RequestException as error:
+                st.error(
+                    f"Could not connect to Business Metrics API: {error}"
+                )
+
+
+
 # ---------------- KPI CARDS ----------------
 
 st.header("Emissions Overview")
@@ -246,7 +358,7 @@ if not scope_df.empty:
         title="Source-reported Emissions by Scope",
         labels={
             "scope": "Emission Scope",
-            "reported_emissions_tco2": "Reported Emissions (tCO₂)"
+            "reported_emissions_tco2": "Reported Emissions (tCOâ‚‚)"
         },
         text_auto=".3s"
     )
@@ -282,7 +394,7 @@ if not hotspot_df.empty:
         names="source_label",
         values="reported_emissions_tco2",
         hole=0.48,
-        title="Top 10 Emission Activities"
+        title=f"Emission Distribution Across {len(hotspot_df)} Sources"
     )
 
     fig_donut.update_traces(
@@ -296,8 +408,8 @@ if not hotspot_df.empty:
     )
 
 st.caption(
-    "Distribution is based on the top 10 activities returned by the API, "
-    "not the complete source distribution."
+    "Showing all returned distinct scope and activity combinations, "
+    "based on source-reported emissions."
 )
 
 
@@ -306,29 +418,64 @@ st.caption(
 st.divider()
 st.header("3. Emission Intensity")
 
+st.write(
+    "Emission intensity measures reported emissions relative to "
+    "a verified business production or output metric."
+)
+
 if intensity["status"] == "data_required":
 
     st.warning(
-        "Emission intensity cannot currently be calculated."
+        "Emission intensity is currently unavailable because "
+        "verified business output data is required."
     )
 
-    col1, col2 = st.columns(2)
+    col1, col2, col3 = st.columns(3)
 
-    with col1:
-        st.metric("Emission Intensity", "Not Available")
+    col1.metric(
+        "Emission Intensity",
+        "Pending"
+    )
 
-    with col2:
-        st.metric("Business Metrics Records", "Data not verified")
+    col2.metric(
+        "Business Metrics",
+        "Not Verified"
+    )
 
-    st.write("Required business data:")
+    col3.metric(
+        "Calculation Status",
+        "Awaiting Data"
+    )
+
+    st.subheader("Required Data")
 
     for item in intensity["required_data"]:
-        st.write(f"- {item}")
+        st.write(f"• {item}")
+
+    st.info(
+        "Once verified business output data and the corresponding "
+        "emissions period are available, emission intensity can be "
+        "calculated without using assumed values."
+    )
+
+elif intensity["status"] == "data_review_required":
+
+    st.warning(intensity["message"])
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Emission Intensity", "Pending")
+    col2.metric("Business Metrics", "Submitted")
+    col3.metric("Calculation Status", "Under Review")
+
+    st.info(
+        "Validate business metric units, reporting periods and "
+        "their alignment with emission records before calculating "
+        "emission intensity."
+    )
 
 else:
     st.info(intensity["message"])
-
-
 # ---------------- CHART 4: MONTHLY TREND ----------------
 
 st.divider()
@@ -338,16 +485,45 @@ monthly_df = pd.DataFrame(monthly["monthly_data"])
 
 if not monthly_df.empty:
 
+    monthly_df["month_date"] = pd.to_datetime(
+        monthly_df["month"],
+        format="%Y-%m"
+    )
+
+    monthly_df = monthly_df.sort_values("month_date")
+
+    monthly_df["month_name"] = monthly_df["month_date"].dt.strftime(
+        "%b %Y"
+    )
+
     fig_monthly = px.line(
         monthly_df,
-        x="month",
+        x="month_name",
         y="reported_emissions_tco2",
         markers=True,
-        title="Monthly Scope 3 Reported Emissions - 2024",
+        title="Monthly Scope 3 Reported Emissions — 2024",
         labels={
-            "month": "Month",
-            "reported_emissions_tco2": "Reported Emissions (tCO₂)"
-        }
+            "month_name": "Reporting Month",
+            "reported_emissions_tco2": "Reported Emissions (tCO2)"
+        },
+        custom_data=["record_count"]
+    )
+
+    fig_monthly.update_traces(
+        line=dict(width=3),
+        marker=dict(size=9),
+        hovertemplate=(
+            "<b>%{x}</b><br>"
+            "Reported Emissions: %{y:,.2f} tCO2<br>"
+            "Records: %{customdata[0]}<extra></extra>"
+        )
+    )
+
+    fig_monthly.update_layout(
+        height=480,
+        xaxis_title="Month",
+        yaxis_title="Reported Emissions (tCO2)",
+        hovermode="x unified"
     )
 
     st.plotly_chart(
@@ -355,6 +531,13 @@ if not monthly_df.empty:
         width="stretch"
     )
 
+    st.caption(
+        "Monthly Scope 3 totals based on source-reported emissions "
+        "for January–December 2024."
+    )
+
+else:
+    st.info("Monthly emissions data is not available.")
 
 # ---------------- CHART 5: FACTOR VALIDITY ----------------
 
@@ -362,8 +545,8 @@ st.divider()
 st.header("5. Emission Factor Validity")
 
 st.write(
-    "This section checks whether emission-factor effective dates "
-    "are available for historical accuracy verification."
+    "Historical emission-factor validity is checked using "
+    "effective-from and effective-to dates."
 )
 
 col1, col2, col3 = st.columns(3)
@@ -385,18 +568,40 @@ col3.metric(
 
 if factor_validity["validity_unknown"] > 0:
 
-    st.warning(factor_validity["message"])
+    st.warning(
+        "Historical factor validity requires review."
+    )
+
+    validity_percentage = (
+        factor_validity["validity_unknown"]
+        / factor_validity["total_factors"]
+        * 100
+        if factor_validity["total_factors"] > 0
+        else 0
+    )
+
+    st.progress(
+        factor_validity["validity_known"]
+        / factor_validity["total_factors"]
+        if factor_validity["total_factors"] > 0
+        else 0
+    )
+
+    st.write(
+        f"**{validity_percentage:.1f}% of factors have unknown "
+        "effective-date status.**"
+    )
+
+    st.info(factor_validity["message"])
 
     st.caption(
-        "The source workbook does not provide effective-from dates. "
-        "No dates have been assumed or invented."
+        "The original workbook does not provide effective-from "
+        "dates. No historical dates have been assumed or invented."
     )
 
 else:
     st.success(factor_validity["message"])
-
-
-# ---------------- YOY DATA STATUS ----------------
+# ---------------- CHART 6: YEAR-OVER-YEAR ANALYSIS ----------------
 
 st.divider()
 st.header("6. Year-over-Year Analysis")
@@ -404,15 +609,48 @@ st.header("6. Year-over-Year Analysis")
 if yoy["status"] == "comparison_data_insufficient":
 
     st.warning(
-        "Year-over-year comparison is unavailable because "
-        "comparable calendar-year data is missing."
+        "Year-over-year comparison is currently unavailable. "
+        "Comparable calendar-year data for at least two years is required."
     )
 
-    st.write("Data requirements:")
+    st.subheader("Available Reporting Periods")
+
+    available_periods = yoy.get("available_periods", {})
+
+    col1, col2, col3 = st.columns(3)
+
+    scope_columns = [
+        ("Scope 1", col1),
+        ("Scope 2", col2),
+        ("Scope 3", col3)
+    ]
+
+    for scope_name, column in scope_columns:
+
+        with column:
+            st.markdown(f"**{scope_name}**")
+
+            periods = available_periods.get(scope_name, [])
+
+            if periods:
+                for period in periods:
+                    st.write(f"• {period}")
+            else:
+                st.write("No periods available")
+
+    st.subheader("Requirements for YoY Analysis")
 
     for requirement in yoy["data_requirements"]:
-        st.write(f"- {requirement}")
+        st.write(f"• {requirement}")
 
+    st.info(
+        "No year-over-year percentage or comparison chart is "
+        "displayed because the available data does not support "
+        "a reliable calendar-year comparison."
+    )
+
+else:
+    st.success(yoy["message"])
 
 # ---------------- FOOTER ----------------
 

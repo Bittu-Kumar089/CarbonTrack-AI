@@ -155,7 +155,7 @@ def get_summary(db: Session = Depends(get_db)):
 
 @app.get("/api/analytics/hotspots")
 def get_emission_hotspots(
-    limit: int = Query(default=10, ge=1, le=50),
+    limit: int = Query(default=100, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
     results = (
