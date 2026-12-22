@@ -3,6 +3,10 @@ from fastapi import FastAPI, Depends, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import func
+from datetime import date
+from pydantic import BaseModel, Field
+from backend.models import EmissionFactor, BusinessMetric, AuditLog
+from backend.audit_service import create_audit_log
 
 from backend.database import get_db
 from backend.models import EmissionRecord
@@ -12,6 +16,21 @@ app = FastAPI(
     description="Carbon Emissions Reporting Platform",
     version="1.0.0",
 )
+
+class FactorValidityUpdate(BaseModel):
+    valid_from: date
+    valid_to: date | None = None
+    actor: str = "system"
+
+
+class BusinessMetricCreate(BaseModel):
+    metric_name: str
+    metric_value: float
+    metric_unit: str
+    period_label: str
+    metric_date: date | None = None
+    location: str | None = None
+    actor: str = "system"
 
 # Allow frontend development server to access the API.
 app.add_middleware(
@@ -266,3 +285,190 @@ def get_year_over_year(
             "Consistent emission-factor methodology and units"
         ]
     }
+
+@app.put("/api/emission-factors/{factor_id}/validity")
+def update_factor_validity(
+    factor_id: int,
+    payload: FactorValidityUpdate,
+    db: Session = Depends(get_db),
+):
+    factor = db.query(EmissionFactor).filter(
+        EmissionFactor.id == factor_id
+    ).first()
+
+    if not factor:
+        raise HTTPException(
+            status_code=404,
+            detail="Emission factor not found"
+        )
+
+    if payload.valid_to and payload.valid_to < payload.valid_from:
+        raise HTTPException(
+            status_code=400,
+            detail="valid_to cannot be earlier than valid_from"
+        )
+
+    old_value = {
+        "valid_from": (
+            factor.valid_from.isoformat()
+            if factor.valid_from else None
+        ),
+        "valid_to": (
+            factor.valid_to.isoformat()
+            if factor.valid_to else None
+        ),
+    }
+
+    factor.valid_from = payload.valid_from
+    factor.valid_to = payload.valid_to
+
+    new_value = {
+        "valid_from": payload.valid_from.isoformat(),
+        "valid_to": (
+            payload.valid_to.isoformat()
+            if payload.valid_to else None
+        ),
+    }
+
+    create_audit_log(
+        db=db,
+        entity_name="EmissionFactor",
+        entity_id=factor.id,
+        action="UPDATE_VALIDITY",
+        old_value=old_value,
+        new_value=new_value,
+        reason="Emission factor validity updated",
+        actor=payload.actor,
+    )
+
+    try:
+        db.commit()
+        return {
+            "message": "Factor validity updated and audit logged",
+            "factor_id": factor.id,
+            "valid_from": new_value["valid_from"],
+            "valid_to": new_value["valid_to"],
+        }
+    except Exception:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Could not update factor validity"
+        )
+
+
+@app.post("/api/business-metrics")
+def create_business_metric(
+    payload: BusinessMetricCreate,
+    db: Session = Depends(get_db),
+):
+    if payload.metric_value < 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Metric value cannot be negative"
+        )
+
+    metric = BusinessMetric(
+        metric_name=payload.metric_name,
+        metric_value=payload.metric_value,
+        metric_unit=payload.metric_unit,
+        period_label=payload.period_label,
+        metric_date=payload.metric_date,
+        location=payload.location,
+    )
+
+    db.add(metric)
+    db.flush()
+
+    create_audit_log(
+        db=db,
+        entity_name="BusinessMetric",
+        entity_id=metric.id,
+        action="CREATE",
+        new_value={
+            "metric_name": metric.metric_name,
+            "metric_value": float(metric.metric_value),
+            "metric_unit": metric.metric_unit,
+            "period_label": metric.period_label,
+            "location": metric.location,
+        },
+        reason="Business metric created through API",
+        actor=payload.actor,
+    )
+
+    try:
+        db.commit()
+        db.refresh(metric)
+
+        return {
+            "message": "Business metric created and audit logged",
+            "metric_id": metric.id,
+            "metric_name": metric.metric_name,
+        }
+    except Exception:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Could not create business metric"
+        )
+@app.get("/api/audit-logs")
+def get_audit_logs(
+    limit: int = Query(default=50, ge=1, le=200),
+    db: Session = Depends(get_db),
+):
+    logs = (
+        db.query(AuditLog)
+        .order_by(AuditLog.id.desc())
+        .limit(limit)
+        .all()
+    )
+
+    return {
+        "total_returned": len(logs),
+        "audit_logs": [
+            {
+                "id": log.id,
+                "entity_name": log.entity_name,
+                "entity_id": log.entity_id,
+                "action": log.action,
+                "old_value": log.old_value,
+                "new_value": log.new_value,
+                "reason": log.reason,
+                "actor": log.actor,
+                "created_at": (
+                    log.created_at.isoformat()
+                    if log.created_at else None
+                ),
+            }
+            for log in logs
+        ],
+    }
+
+@app.get("/api/analytics/factor-validity-status")
+def factor_validity_status(db: Session = Depends(get_db)):
+    factors = db.query(EmissionFactor).all()
+
+    total_factors = len(factors)
+    known_validity = sum(
+        1 for factor in factors
+        if factor.valid_from is not None
+    )
+    unknown_validity = total_factors - known_validity
+
+    return {
+        "total_factors": total_factors,
+        "validity_known": known_validity,
+        "validity_unknown": unknown_validity,
+        "status": (
+            "review_required"
+            if unknown_validity > 0
+            else "validity_dates_available"
+        ),
+        "message": (
+            "Some emission factors are missing effective-from dates. "
+            "Historical accuracy cannot be confirmed for those factors."
+            if unknown_validity > 0
+            else "Effective-from dates are available for all factors."
+        )
+    }
+   

@@ -41,6 +41,11 @@ try:
     intensity = get_api_data("/api/analytics/emission-intensity")
     yoy = get_api_data("/api/analytics/year-over-year")
 
+    # NEW: Emission Factor Validity API
+    factor_validity = get_api_data(
+        "/api/analytics/factor-validity-status"
+    )
+
     st.success("Backend connected successfully")
 
 except requests.RequestException as error:
@@ -193,10 +198,48 @@ if not monthly_df.empty:
     st.plotly_chart(fig_monthly, use_container_width=True)
 
 
+# ---------------- CHART 5: FACTOR VALIDITY ----------------
+
+st.divider()
+st.header("5. Emission Factor Validity")
+
+st.write(
+    "This section checks whether emission-factor effective dates "
+    "are available for historical accuracy verification."
+)
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Total Factors",
+    factor_validity["total_factors"]
+)
+
+col2.metric(
+    "Validity Known",
+    factor_validity["validity_known"]
+)
+
+col3.metric(
+    "Validity Unknown",
+    factor_validity["validity_unknown"]
+)
+
+if factor_validity["validity_unknown"] > 0:
+    st.warning(factor_validity["message"])
+
+    st.caption(
+        "The source workbook does not provide effective-from dates. "
+        "No dates have been assumed or invented."
+    )
+else:
+    st.success(factor_validity["message"])
+
+
 # ---------------- YOY DATA STATUS ----------------
 
 st.divider()
-st.header("5. Year-over-Year Analysis")
+st.header("6. Year-over-Year Analysis")
 
 if yoy["status"] == "comparison_data_insufficient":
     st.warning(
@@ -217,6 +260,7 @@ st.divider()
 st.caption(
     "CarbonTrack AI | Carbon Emissions Reporting Platform"
 )
+
 st.caption(
     "Analytics use source-reported emissions. "
     "Emission-factor units and methodology require validation."
