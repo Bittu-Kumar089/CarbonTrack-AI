@@ -1,22 +1,24 @@
+from datetime import date
 
 from fastapi import FastAPI, Depends, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-from datetime import date
 from pydantic import BaseModel, Field
-from backend.models import EmissionFactor, BusinessMetric, AuditLog
-from backend.audit_service import create_audit_log
 
+from backend.models import EmissionFactor, BusinessMetric, AuditLog, EmissionRecord
+from backend.audit_service import create_audit_log
 from backend.database import get_db
-from backend.models import EmissionRecord
 from backend.factor_service import find_valid_factor
+from backend.emission_submission_service import submit_emission
+
 
 app = FastAPI(
     title="CarbonTrack AI API",
     description="Carbon Emissions Reporting Platform",
     version="1.0.0",
 )
+
 
 class FactorValidityUpdate(BaseModel):
     valid_from: date
@@ -32,6 +34,17 @@ class BusinessMetricCreate(BaseModel):
     metric_date: date | None = None
     location: str | None = None
     actor: str = "system"
+
+
+class EmissionSubmissionCreate(BaseModel):
+    activity_name: str = Field(..., min_length=1)
+    quantity: float = Field(..., gt=0)
+    activity_unit: str = Field(..., min_length=1)
+    activity_date: date
+    period_label: str | None = None
+    location: str | None = None
+    actor: str = "system"
+
 
 # Allow frontend development server to access the API.
 app.add_middleware(
@@ -81,12 +94,24 @@ def get_emissions(
                 "id": record.id,
                 "scope": record.scope,
                 "activity_name": record.activity_name,
-                "quantity": record.quantity,
+                "quantity": (
+                    float(record.quantity)
+                    if record.quantity is not None else None
+                ),
                 "activity_unit": record.activity_unit,
                 "reported_emissions_tco2": (
-                    record.reported_emissions_tco2
+                    float(record.reported_emissions_tco2)
+                    if record.reported_emissions_tco2 is not None else None
+                ),
+                "calculated_emissions_tco2": (
+                    float(record.calculated_emissions_tco2)
+                    if record.calculated_emissions_tco2 is not None else None
                 ),
                 "period_label": record.period_label,
+                "activity_date": (
+                    record.activity_date.isoformat()
+                    if record.activity_date else None
+                ),
                 "location": record.location,
                 "status": record.status,
             }
@@ -126,6 +151,7 @@ def get_summary(db: Session = Depends(get_db)):
             "Unit and emission-factor validity still require review."
         ),
     }
+
 
 @app.get("/api/analytics/hotspots")
 def get_emission_hotspots(
@@ -173,6 +199,7 @@ def get_emission_hotspots(
         ),
     }
 
+
 @app.get("/api/analytics/monthly-trend")
 def get_monthly_emissions_trend(
     scope: str = "Scope 3",
@@ -181,7 +208,10 @@ def get_monthly_emissions_trend(
     if scope != "Scope 3":
         raise HTTPException(
             status_code=400,
-            detail="Monthly trend is currently supported only for Scope 3 because monthly source periods are available only for Scope 3."
+            detail=(
+                "Monthly trend is currently supported only for Scope 3 "
+                "because monthly source periods are available only for Scope 3."
+            ),
         )
 
     results = (
@@ -220,7 +250,6 @@ def get_monthly_emissions_trend(
         ),
     }
 
-from backend.models import BusinessMetric
 
 @app.get("/api/analytics/emission-intensity")
 def get_emission_intensity(
@@ -240,8 +269,8 @@ def get_emission_intensity(
                 "Production quantity",
                 "Production unit",
                 "Reporting period",
-                "Location"
-            ]
+                "Location",
+            ],
         }
 
     return {
@@ -251,8 +280,9 @@ def get_emission_intensity(
             "Business metrics exist, but their units and reporting "
             "periods must be validated and matched with emissions "
             "before calculating intensity."
-        )
+        ),
     }
+
 
 @app.get("/api/analytics/year-over-year")
 def get_year_over_year(
@@ -283,9 +313,10 @@ def get_year_over_year(
         "data_requirements": [
             "Calendar year for every emissions record",
             "Comparable previous-year emissions data",
-            "Consistent emission-factor methodology and units"
-        ]
+            "Consistent emission-factor methodology and units",
+        ],
     }
+
 
 @app.put("/api/emission-factors/{factor_id}/validity")
 def update_factor_validity(
@@ -300,13 +331,13 @@ def update_factor_validity(
     if not factor:
         raise HTTPException(
             status_code=404,
-            detail="Emission factor not found"
+            detail="Emission factor not found",
         )
 
     if payload.valid_to and payload.valid_to < payload.valid_from:
         raise HTTPException(
             status_code=400,
-            detail="valid_to cannot be earlier than valid_from"
+            detail="valid_to cannot be earlier than valid_from",
         )
 
     old_value = {
@@ -354,7 +385,7 @@ def update_factor_validity(
         db.rollback()
         raise HTTPException(
             status_code=500,
-            detail="Could not update factor validity"
+            detail="Could not update factor validity",
         )
 
 
@@ -366,7 +397,7 @@ def create_business_metric(
     if payload.metric_value < 0:
         raise HTTPException(
             status_code=400,
-            detail="Metric value cannot be negative"
+            detail="Metric value cannot be negative",
         )
 
     metric = BusinessMetric(
@@ -410,8 +441,10 @@ def create_business_metric(
         db.rollback()
         raise HTTPException(
             status_code=500,
-            detail="Could not create business metric"
+            detail="Could not create business metric",
         )
+
+
 @app.get("/api/audit-logs")
 def get_audit_logs(
     limit: int = Query(default=50, ge=1, le=200),
@@ -445,6 +478,7 @@ def get_audit_logs(
         ],
     }
 
+
 @app.get("/api/analytics/factor-validity-status")
 def factor_validity_status(db: Session = Depends(get_db)):
     factors = db.query(EmissionFactor).all()
@@ -470,15 +504,19 @@ def factor_validity_status(db: Session = Depends(get_db)):
             "Historical accuracy cannot be confirmed for those factors."
             if unknown_validity > 0
             else "Effective-from dates are available for all factors."
-        )
+        ),
     }
+
 
 @app.get("/api/emission-factors/lookup")
 def lookup_emission_factor(
     scope: str = Query(..., description="Example: Scope 1"),
     activity_name: str = Query(..., description="Example: Diesel"),
     activity_unit: str = Query(..., description="Example: KL"),
-    activity_date: date = Query(..., description="Activity date in YYYY-MM-DD format"),
+    activity_date: date = Query(
+        ...,
+        description="Activity date in YYYY-MM-DD format",
+    ),
     db: Session = Depends(get_db),
 ):
     result = find_valid_factor(
@@ -517,4 +555,83 @@ def lookup_emission_factor(
         }
 
     return response
-   
+
+
+def create_emission_submission(
+    scope: str,
+    payload: EmissionSubmissionCreate,
+    db: Session,
+):
+    activity_name = payload.activity_name.strip()
+    activity_unit = payload.activity_unit.strip()
+
+    if not activity_name:
+        raise HTTPException(
+            status_code=422,
+            detail="activity_name cannot be blank",
+        )
+
+    if not activity_unit:
+        raise HTTPException(
+            status_code=422,
+            detail="activity_unit cannot be blank",
+        )
+
+    try:
+        result = submit_emission(
+            db=db,
+            scope=scope,
+            activity_name=activity_name,
+            quantity=payload.quantity,
+            activity_unit=activity_unit,
+            activity_date=payload.activity_date,
+            period_label=payload.period_label,
+            location=payload.location,
+            actor=payload.actor,
+        )
+    except Exception as exc:
+        # The service rolls back the transaction before propagating errors.
+        raise HTTPException(
+            status_code=500,
+            detail="Could not save emission submission",
+        ) from exc
+
+    record = result["record"]
+
+    return {
+        "message": "Emission activity submitted successfully",
+        "record_id": record.id,
+        "scope": record.scope,
+        "activity_name": record.activity_name,
+        "factor_status": result["factor_status"],
+        "record_status": record.status,
+        "calculated_emissions_tco2": (
+            float(record.calculated_emissions_tco2)
+            if record.calculated_emissions_tco2 is not None
+            else None
+        ),
+    }
+
+
+@app.post("/api/emissions/scope-1", status_code=201)
+def submit_scope_1(
+    payload: EmissionSubmissionCreate,
+    db: Session = Depends(get_db),
+):
+    return create_emission_submission(
+        scope="Scope 1",
+        payload=payload,
+        db=db,
+    )
+
+
+@app.post("/api/emissions/scope-2", status_code=201)
+def submit_scope_2(
+    payload: EmissionSubmissionCreate,
+    db: Session = Depends(get_db),
+):
+    return create_emission_submission(
+        scope="Scope 2",
+        payload=payload,
+        db=db,
+    )
