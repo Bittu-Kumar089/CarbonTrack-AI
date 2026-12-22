@@ -1,10 +1,12 @@
 
+import os
 import streamlit as st
 import requests
 import pandas as pd
 import plotly.express as px
 
-API_URL = "http://127.0.0.1:8010"
+# Local development and Docker API configuration
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8010")
 
 st.set_page_config(
     page_title="CarbonTrack AI",
@@ -41,7 +43,6 @@ try:
     intensity = get_api_data("/api/analytics/emission-intensity")
     yoy = get_api_data("/api/analytics/year-over-year")
 
-    # NEW: Emission Factor Validity API
     factor_validity = get_api_data(
         "/api/analytics/factor-validity-status"
     )
@@ -107,7 +108,11 @@ if not scope_df.empty:
     )
 
     fig_scope.update_layout(showlegend=False)
-    st.plotly_chart(fig_scope, use_container_width=True)
+
+    st.plotly_chart(
+        fig_scope,
+        width="stretch"
+    )
 
 st.caption(
     "This is a scope-wise comparison, not a year-over-year comparison. "
@@ -123,6 +128,7 @@ st.header("2. Emission Source Distribution")
 hotspot_df = pd.DataFrame(hotspots["hotspots"])
 
 if not hotspot_df.empty:
+
     hotspot_df["source_label"] = (
         hotspot_df["scope"] + " - " + hotspot_df["activity_name"]
     )
@@ -140,7 +146,10 @@ if not hotspot_df.empty:
         textinfo="percent"
     )
 
-    st.plotly_chart(fig_donut, use_container_width=True)
+    st.plotly_chart(
+        fig_donut,
+        width="stretch"
+    )
 
 st.caption(
     "Distribution is based on the top 10 activities returned by the API, "
@@ -154,6 +163,7 @@ st.divider()
 st.header("3. Emission Intensity")
 
 if intensity["status"] == "data_required":
+
     st.warning(
         "Emission intensity cannot currently be calculated."
     )
@@ -164,7 +174,7 @@ if intensity["status"] == "data_required":
         st.metric("Emission Intensity", "Not Available")
 
     with col2:
-        st.metric("Business Metrics Records", "0")
+        st.metric("Business Metrics Records", "Data not verified")
 
     st.write("Required business data:")
 
@@ -183,6 +193,7 @@ st.header("4. Monthly Emissions Trend")
 monthly_df = pd.DataFrame(monthly["monthly_data"])
 
 if not monthly_df.empty:
+
     fig_monthly = px.line(
         monthly_df,
         x="month",
@@ -195,7 +206,10 @@ if not monthly_df.empty:
         }
     )
 
-    st.plotly_chart(fig_monthly, use_container_width=True)
+    st.plotly_chart(
+        fig_monthly,
+        width="stretch"
+    )
 
 
 # ---------------- CHART 5: FACTOR VALIDITY ----------------
@@ -226,12 +240,14 @@ col3.metric(
 )
 
 if factor_validity["validity_unknown"] > 0:
+
     st.warning(factor_validity["message"])
 
     st.caption(
         "The source workbook does not provide effective-from dates. "
         "No dates have been assumed or invented."
     )
+
 else:
     st.success(factor_validity["message"])
 
@@ -242,6 +258,7 @@ st.divider()
 st.header("6. Year-over-Year Analysis")
 
 if yoy["status"] == "comparison_data_insufficient":
+
     st.warning(
         "Year-over-year comparison is unavailable because "
         "comparable calendar-year data is missing."
