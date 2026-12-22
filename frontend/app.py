@@ -54,6 +54,150 @@ except requests.RequestException as error:
     st.stop()
 
 
+# ---------------- EMISSION SUBMISSION FORMS ----------------
+
+st.divider()
+st.header("Submit Emission Activity")
+
+st.write(
+    "Submit new Scope 1 or Scope 2 activity data. "
+    "The backend will check the applicable emission factor."
+)
+
+
+def render_submission_form(scope, endpoint):
+
+    with st.form(key=f"{scope}_submission_form"):
+
+        st.subheader(f"{scope} Activity")
+
+        activity_name = st.text_input(
+            "Activity Name",
+            placeholder="Example: Diesel"
+        )
+
+        quantity = st.number_input(
+            "Activity Quantity",
+            min_value=0.000001,
+            value=1.0,
+            step=1.0
+        )
+
+        activity_unit = st.text_input(
+            "Activity Unit",
+            placeholder="Example: litre, kWh, kg"
+        )
+
+        activity_date = st.date_input(
+            "Activity Date"
+        )
+
+        period_label = st.text_input(
+            "Reporting Period",
+            placeholder="Example: December 2026"
+        )
+
+        location = st.text_input(
+            "Location",
+            placeholder="Example: Factory A"
+        )
+
+        submitted = st.form_submit_button(
+            f"Submit {scope} Activity",
+            type="primary"
+        )
+
+        if submitted:
+
+            if not activity_name.strip():
+                st.error("Please enter an activity name.")
+
+            elif not activity_unit.strip():
+                st.error("Please enter an activity unit.")
+
+            else:
+
+                payload = {
+                    "activity_name": activity_name.strip(),
+                    "quantity": quantity,
+                    "activity_unit": activity_unit.strip(),
+                    "activity_date": str(activity_date),
+                    "period_label": period_label.strip() or None,
+                    "location": location.strip() or None,
+                    "actor": "frontend_user"
+                }
+
+                try:
+                    response = requests.post(
+                        f"{API_URL}{endpoint}",
+                        json=payload,
+                        timeout=15
+                    )
+
+                    if response.status_code == 201:
+
+                        result = response.json()
+
+                        st.success(
+                            result["message"]
+                        )
+
+                        st.write(
+                            f"**Record ID:** {result['record_id']}"
+                        )
+
+                        st.write(
+                            f"**Factor Status:** {result['factor_status']}"
+                        )
+
+                        st.write(
+                            f"**Record Status:** {result['record_status']}"
+                        )
+
+                        if result["record_status"] == "pending_review":
+
+                            st.warning(
+                                "Emission factor is unavailable or its "
+                                "validity is unknown. This submission "
+                                "has been saved for review. No emissions "
+                                "value has been calculated."
+                            )
+
+                        elif result["calculated_emissions_tco2"] is not None:
+
+                            st.metric(
+                                "Calculated Emissions (tCO2)",
+                                f"{result['calculated_emissions_tco2']:.6f}"
+                            )
+
+                    else:
+                        st.error(
+                            f"Submission failed ({response.status_code}): "
+                            f"{response.text}"
+                        )
+
+                except requests.RequestException as error:
+                    st.error(
+                        f"Could not connect to submission API: {error}"
+                    )
+
+
+scope1_tab, scope2_tab = st.tabs(
+    ["Scope 1 Submission", "Scope 2 Submission"]
+)
+
+with scope1_tab:
+    render_submission_form(
+        "Scope 1",
+        "/api/emissions/scope-1"
+    )
+
+with scope2_tab:
+    render_submission_form(
+        "Scope 2",
+        "/api/emissions/scope-2"
+    )
+
 # ---------------- KPI CARDS ----------------
 
 st.header("Emissions Overview")
