@@ -10,6 +10,7 @@ from backend.audit_service import create_audit_log
 
 from backend.database import get_db
 from backend.models import EmissionRecord
+from backend.factor_service import find_valid_factor
 
 app = FastAPI(
     title="CarbonTrack AI API",
@@ -471,4 +472,49 @@ def factor_validity_status(db: Session = Depends(get_db)):
             else "Effective-from dates are available for all factors."
         )
     }
+
+@app.get("/api/emission-factors/lookup")
+def lookup_emission_factor(
+    scope: str = Query(..., description="Example: Scope 1"),
+    activity_name: str = Query(..., description="Example: Diesel"),
+    activity_unit: str = Query(..., description="Example: KL"),
+    activity_date: date = Query(..., description="Activity date in YYYY-MM-DD format"),
+    db: Session = Depends(get_db),
+):
+    result = find_valid_factor(
+        db=db,
+        scope=scope,
+        activity_name=activity_name,
+        activity_unit=activity_unit,
+        activity_date=activity_date,
+    )
+
+    factor = result["factor"]
+
+    response = {
+        "status": result["status"],
+        "activity": activity_name,
+        "scope": scope,
+        "activity_unit": activity_unit,
+        "activity_date": activity_date.isoformat(),
+        "factor": None,
+    }
+
+    if factor is not None:
+        response["factor"] = {
+            "factor_id": factor.id,
+            "factor_value": float(factor.factor_value),
+            "factor_unit": factor.factor_unit,
+            "source": factor.source,
+            "valid_from": (
+                factor.valid_from.isoformat()
+                if factor.valid_from else None
+            ),
+            "valid_to": (
+                factor.valid_to.isoformat()
+                if factor.valid_to else None
+            ),
+        }
+
+    return response
    
