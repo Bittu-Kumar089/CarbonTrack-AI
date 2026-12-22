@@ -1,12 +1,20 @@
-
+﻿
 import os
 import streamlit as st
 import requests
 import pandas as pd
 import plotly.express as px
 
-# Local development and Docker API configuration
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8010")
+# Company and supplementary demo API configuration
+COMPANY_API_URL = os.getenv(
+    "COMPANY_API_URL",
+    "http://127.0.0.1:8010"
+)
+
+DEMO_API_URL = os.getenv(
+    "DEMO_API_URL",
+    "http://127.0.0.1:8011"
+)
 
 st.set_page_config(
     page_title="CarbonTrack AI",
@@ -26,9 +34,9 @@ st.write(
 
 # ---------------- API CONNECTION ----------------
 
-def get_api_data(endpoint):
+def get_api_data(base_url, endpoint):
     response = requests.get(
-        f"{API_URL}{endpoint}",
+        f"{base_url}{endpoint}",
         timeout=15
     )
     response.raise_for_status()
@@ -36,15 +44,30 @@ def get_api_data(endpoint):
 
 
 try:
-    health = get_api_data("/health")
-    summary = get_api_data("/api/summary")
-    hotspots = get_api_data("/api/analytics/hotspots?limit=100")
-    monthly = get_api_data("/api/analytics/monthly-trend")
-    intensity = get_api_data("/api/analytics/emission-intensity")
-    yoy = get_api_data("/api/analytics/year-over-year")
-
+    # Primary source: company-provided dataset on port 8010.
+    health = get_api_data(COMPANY_API_URL, "/health")
+    summary = get_api_data(COMPANY_API_URL, "/api/summary")
+    hotspots = get_api_data(
+        COMPANY_API_URL,
+        "/api/analytics/hotspots?limit=50"
+    )
+    monthly = get_api_data(
+        COMPANY_API_URL,
+        "/api/analytics/monthly-trend"
+    )
     factor_validity = get_api_data(
+        COMPANY_API_URL,
         "/api/analytics/factor-validity-status"
+    )
+
+    # Supplementary source: clearly labelled illustrative demo data on port 8011.
+    intensity = get_api_data(
+        DEMO_API_URL,
+        "/api/analytics/emission-intensity"
+    )
+    yoy = get_api_data(
+        DEMO_API_URL,
+        "/api/analytics/year-over-year"
     )
 
     st.success("Backend connected successfully")
@@ -129,7 +152,7 @@ def render_submission_form(scope, endpoint):
 
                 try:
                     response = requests.post(
-                        f"{API_URL}{endpoint}",
+                        f"{COMPANY_API_URL}{endpoint}",
                         json=payload,
                         timeout=15
                     )
@@ -272,7 +295,7 @@ with st.form(key="business_metrics_form"):
 
             try:
                 response = requests.post(
-                    f"{API_URL}/api/business-metrics",
+                    f"{COMPANY_API_URL}/api/business-metrics",
                     json=payload,
                     timeout=15
                 )
@@ -313,6 +336,10 @@ with st.form(key="business_metrics_form"):
 # ---------------- KPI CARDS ----------------
 
 st.header("Emissions Overview")
+st.info(
+    "Primary dashboard data: company-provided GHG Sheet.xlsx records. "
+    "Supplementary demo calculations are shown separately and labelled."
+)
 
 scope_data = {
     item["scope"]: item
@@ -423,7 +450,33 @@ st.write(
     "a verified business production or output metric."
 )
 
-if intensity["status"] == "data_required":
+if intensity["status"] == "success":
+
+    st.success("Illustrative demo emission intensity calculated.")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Emission Intensity",
+        f'{intensity["emission_intensity"]:.3f} tCO₂/tonne'
+    )
+
+    col2.metric(
+        "Total Emissions",
+        f'{intensity["total_emissions_tco2"]:,.0f} tCO₂'
+    )
+
+    col3.metric(
+        "Steel Production",
+        f'{intensity["production_quantity"]:,.0f} tonnes'
+    )
+
+    st.info(
+        "Illustrative demo calculation only. "
+        "These figures are not actual company emissions."
+    )
+
+elif intensity["status"] == "data_required":
 
     st.warning(
         "Emission intensity is currently unavailable because "
@@ -604,53 +657,88 @@ else:
 # ---------------- CHART 6: YEAR-OVER-YEAR ANALYSIS ----------------
 
 st.divider()
-st.header("6. Year-over-Year Analysis")
+st.header("6. Year-over-Year Analysis (Illustrative Demo)")
 
-if yoy["status"] == "comparison_data_insufficient":
+if yoy["status"] == "success":
+
+    st.success("Year-over-Year comparison generated.")
 
     st.warning(
-        "Year-over-year comparison is currently unavailable. "
-        "Comparable calendar-year data for at least two years is required."
+        "Illustrative demo data only — not actual company emissions."
     )
+
+    comparison = yoy["year_over_year"]
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "Scope 1 Change",
+            f'{comparison["Scope 1"]["change_percent"]:.1f}%'
+        )
+
+    with col2:
+        st.metric(
+            "Scope 2 Change",
+            f'{comparison["Scope 2"]["change_percent"]:.1f}%'
+        )
+
+    st.subheader("Annual Scope 1 and Scope 2 Emissions")
+
+    yoy_df = pd.DataFrame(yoy["comparison_data"])
+
+    fig_yoy = px.bar(
+        yoy_df,
+        x="year",
+        y=["scope_1", "scope_2"],
+        barmode="stack",
+        labels={
+            "year": "Financial Year",
+            "value": "Emissions (tCO₂)",
+            "variable": "Emission Scope"
+        },
+        title="FY2023 vs FY2024 Emissions"
+    )
+
+    fig_yoy.update_layout(
+        legend_title_text="Emission Scope",
+        xaxis_title="Financial Year",
+        yaxis_title="Emissions (tCO₂)"
+    )
+
+    st.plotly_chart(fig_yoy, width="stretch")
+    st.caption(
+        "FY2023 and FY2024 values are illustrative demo data, "
+        "not company-reported historical emissions."
+    )
+
+elif yoy["status"] == "comparison_data_insufficient":
+
+    st.warning(yoy["message"])
 
     st.subheader("Available Reporting Periods")
 
     available_periods = yoy.get("available_periods", {})
 
-    col1, col2, col3 = st.columns(3)
+    for scope_name in ["Scope 1", "Scope 2", "Scope 3"]:
 
-    scope_columns = [
-        ("Scope 1", col1),
-        ("Scope 2", col2),
-        ("Scope 3", col3)
-    ]
+        st.markdown(f"**{scope_name}**")
 
-    for scope_name, column in scope_columns:
+        periods = available_periods.get(scope_name, [])
 
-        with column:
-            st.markdown(f"**{scope_name}**")
-
-            periods = available_periods.get(scope_name, [])
-
-            if periods:
-                for period in periods:
-                    st.write(f"• {period}")
-            else:
-                st.write("No periods available")
+        if periods:
+            for period in periods:
+                st.write(f"- {period}")
+        else:
+            st.write("No periods available")
 
     st.subheader("Requirements for YoY Analysis")
 
-    for requirement in yoy["data_requirements"]:
-        st.write(f"• {requirement}")
-
-    st.info(
-        "No year-over-year percentage or comparison chart is "
-        "displayed because the available data does not support "
-        "a reliable calendar-year comparison."
-    )
+    for requirement in yoy.get("data_requirements", []):
+        st.write(f"- {requirement}")
 
 else:
-    st.success(yoy["message"])
+    st.info(yoy.get("message", "YoY data unavailable."))
 
 # ---------------- FOOTER ----------------
 

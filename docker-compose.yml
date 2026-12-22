@@ -1,4 +1,4 @@
-
+﻿
 services:
   backend:
     build:
@@ -43,7 +43,8 @@ services:
       - --server.address=0.0.0.0
       - --server.port=8501
     environment:
-      API_URL: "http://backend:8010"
+      COMPANY_API_URL: "http://backend:8010"
+      DEMO_API_URL: "http://host.docker.internal:8011"
     ports:
       - "8501:8501"
     depends_on:

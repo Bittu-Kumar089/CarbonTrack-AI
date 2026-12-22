@@ -251,36 +251,51 @@ def get_monthly_emissions_trend(
     }
 
 
+
+
 @app.get("/api/analytics/emission-intensity")
 def get_emission_intensity(
     db: Session = Depends(get_db),
 ):
-    metrics = db.query(BusinessMetric).all()
+    metric = db.query(BusinessMetric).filter(
+        BusinessMetric.metric_name == "Tons of Steel Produced",
+        BusinessMetric.period_label == "FY2024-DEMO",
+        BusinessMetric.location == "DEMO ONLY - Illustrative Data",
+    ).first()
 
-    if not metrics:
+    if not metric or metric.metric_value <= 0:
         return {
             "status": "data_required",
             "emission_intensity": None,
-            "message": (
-                "Business production/output data is unavailable. "
-                "Emission intensity cannot be calculated."
-            ),
-            "required_data": [
-                "Production quantity",
-                "Production unit",
-                "Reporting period",
-                "Location",
-            ],
+            "message": "Matching production data is unavailable.",
         }
 
+    emissions = db.query(
+        func.sum(EmissionRecord.reported_emissions_tco2)
+    ).filter(
+        EmissionRecord.scope.in_(["Scope 1", "Scope 2"]),
+        EmissionRecord.period_label == "FY2024-DEMO",
+        EmissionRecord.location == "DEMO ONLY - Illustrative Data",
+    ).scalar()
+
+    if emissions is None:
+        return {
+            "status": "data_required",
+            "emission_intensity": None,
+            "message": "Matching emissions data is unavailable.",
+        }
+
+    intensity = float(emissions) / float(metric.metric_value)
+
     return {
-        "status": "data_review_required",
-        "emission_intensity": None,
-        "message": (
-            "Business metrics exist, but their units and reporting "
-            "periods must be validated and matched with emissions "
-            "before calculating intensity."
-        ),
+        "status": "success",
+        "emission_intensity": round(intensity, 6),
+        "total_emissions_tco2": float(emissions),
+        "production_quantity": float(metric.metric_value),
+        "production_unit": metric.metric_unit,
+        "period": "FY2024",
+        "is_demo": True,
+        "message": "Illustrative demo calculation. Not actual company emissions.",
     }
 
 
@@ -288,33 +303,73 @@ def get_emission_intensity(
 def get_year_over_year(
     db: Session = Depends(get_db),
 ):
-    available_periods = (
-        db.query(EmissionRecord.scope, EmissionRecord.period_label)
-        .filter(EmissionRecord.period_label.isnot(None))
-        .distinct()
-        .order_by(EmissionRecord.scope, EmissionRecord.period_label)
+    demo_location = "DEMO ONLY - Illustrative Data"
+
+    results = (
+        db.query(
+            EmissionRecord.scope,
+            EmissionRecord.period_label,
+            func.sum(EmissionRecord.reported_emissions_tco2),
+        )
+        .filter(
+            EmissionRecord.location == demo_location,
+            EmissionRecord.scope.in_(["Scope 1", "Scope 2"]),
+            EmissionRecord.period_label.in_([
+                "FY2023-DEMO",
+                "FY2024-DEMO",
+            ]),
+        )
+        .group_by(
+            EmissionRecord.scope,
+            EmissionRecord.period_label,
+        )
         .all()
     )
 
-    scope_periods = {}
+    totals = {
+        "Scope 1": {"FY2023": 0.0, "FY2024": 0.0},
+        "Scope 2": {"FY2023": 0.0, "FY2024": 0.0},
+    }
 
-    for scope, period in available_periods:
-        scope_periods.setdefault(scope, []).append(period)
+    for scope, period, emissions in results:
+        year = period.replace("-DEMO", "")
+        if scope in totals and year in totals[scope]:
+            totals[scope][year] = float(emissions or 0)
+
+    comparison = {}
+    for scope, values in totals.items():
+        previous = values["FY2023"]
+        current = values["FY2024"]
+        change_percent = (
+            ((current - previous) / previous) * 100
+            if previous != 0 else None
+        )
+        comparison[scope] = {
+            "FY2023": previous,
+            "FY2024": current,
+            "change_percent": (
+                round(change_percent, 2)
+                if change_percent is not None else None
+            ),
+        }
 
     return {
-        "status": "comparison_data_insufficient",
-        "year_over_year": None,
-        "available_periods": scope_periods,
-        "message": (
-            "A valid year-over-year comparison requires "
-            "comparable emissions data for at least two calendar years. "
-            "The current source dataset does not provide this."
-        ),
-        "data_requirements": [
-            "Calendar year for every emissions record",
-            "Comparable previous-year emissions data",
-            "Consistent emission-factor methodology and units",
+        "status": "success",
+        "is_demo": True,
+        "years": ["FY2023", "FY2024"],
+        "year_over_year": comparison,
+        "comparison_data": [
+            {
+                "year": year,
+                "scope_1": totals["Scope 1"][year],
+                "scope_2": totals["Scope 2"][year],
+            }
+            for year in ["FY2023", "FY2024"]
         ],
+        "message": (
+            "Illustrative demo data only; "
+            "not actual company emissions."
+        ),
     }
 
 
