@@ -1,0 +1,24 @@
+﻿# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+
+# Environment and secrets
+.env
+.streamlit/secrets.toml
+
+# Database
+*.db
+
+# Logs
+*.log
+
+# Company source and processed data
+data/raw/
+data/processed/
+
+# IDE
+.vscode/
