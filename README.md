@@ -1,4 +1,24 @@
-# CarbonTrack AI – Carbon Emissions Reporting Platform
+# 🌱 CarbonTrack AI — Carbon Emissions Reporting Platform
+
+<p align="center">
+
+**AI-Assisted Carbon Emissions Monitoring & Analytics**
+
+[🚀 Live Application](https://carbontrack-ai.streamlit.app/) · [💻 GitHub Repository](https://github.com/Bittu-Kumar089/CarbonTrack-AI)
+
+</p>
+
+---
+
+## 🚀 Live Application
+
+**Explore CarbonTrack AI:** https://carbontrack-ai.streamlit.app/
+
+A carbon emissions reporting platform featuring emissions analytics, scope-wise reporting, emission hotspots, monthly trends, emission intensity, and year-over-year comparisons.
+
+> **Note:** The publicly hosted portfolio dashboard uses illustrative sample data, not confidential company records.
+
+
 
 ## 1. Project Overview
 
