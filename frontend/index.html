@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarbonTrack | GHG Emissions Reporting</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CO₂</span>
+        <div>
+          <h1>CarbonTrack</h1>
+          <p class="subtitle">GHG Protocol Reporting &amp; Analytics (Scope 1 &amp; 2)</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="inline-control">
+          <span>Reporting Year</span>
+          <select id="year-select"></select>
+        </label>
+        <label class="inline-control">
+          <span>Intensity Denominator</span>
+          <select id="metric-select"></select>
+        </label>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Primary sections">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="submit">Submit Data</button>
+      <button class="tab" data-tab="records">Records &amp; Overrides</button>
+      <button class="tab" data-tab="factors">Emission Factors</button>
+      <button class="tab" data-tab="audit">Audit Trail</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Dashboard -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div id="dashboard-notice" class="banner hidden"></div>
+
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <div class="kpi-label">Total Emissions (Scope 1 &amp; 2)</div>
+          <div class="kpi-value" id="kpi-total">—</div>
+          <div class="kpi-meta" id="kpi-total-delta">Loading…</div>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-label">Scope 1 (Direct)</div>
+          <div class="kpi-value" id="kpi-scope1">—</div>
+          <div class="kpi-meta" id="kpi-scope1-delta">—</div>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-label">Scope 2 (Purchased Energy)</div>
+          <div class="kpi-value" id="kpi-scope2">—</div>
+          <div class="kpi-meta" id="kpi-scope2-delta">—</div>
+        </article>
+
+        <article class="card kpi-card kpi-highlight">
+          <div class="kpi-label" id="kpi-intensity-label">Emission Intensity</div>
+          <div class="kpi-value" id="kpi-intensity">—</div>
+          <div class="kpi-meta" id="kpi-intensity-delta">—</div>
+        </article>
+      </div>
+
+      <div class="chart-grid">
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Year-over-Year Emissions by Scope</h2>
+              <p class="muted">Stacked Scope 1 &amp; Scope 2 totals (tCO₂e)</p>
+            </div>
+            <span class="badge" id="yoy-badge">—</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-yoy"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Emission Hotspots by Source</h2>
+              <p class="muted">Share of total emissions across activities</p>
+            </div>
+            <span class="badge" id="hotspot-badge">—</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-hotspots"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card chart-wide">
+          <div class="card-head">
+            <div>
+              <h2>Monthly Emissions Trend</h2>
+              <p class="muted">Monthly Scope 1, Scope 2, and combined emissions (tCO₂e)</p>
+            </div>
+            <span class="badge" id="trend-badge">—</span>
+          </div>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="chart-trend"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card chart-wide">
+          <div class="card-head">
+            <div>
+              <h2>Top Contributors Breakdown</h2>
+              <p class="muted">Pareto ranking: sources making up the first 80% are flagged</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="hotspots-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Source</th>
+                  <th>Scope</th>
+                  <th>Category</th>
+                  <th class="num">Emissions (tCO₂e)</th>
+                  <th class="num">Share</th>
+                  <th class="num">Cumulative</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Submit Data -->
+    <section id="tab-submit" class="tab-panel">
+      <div class="two-col">
+        <!-- Scope 1 & 2 Activity Submission Form -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Record Emission Activity</h2>
+              <p class="muted">Select a Scope 1 or Scope 2 activity. The factor valid on the activity date is applied automatically.</p>
+            </div>
+          </div>
+
+          <form id="emission-form" class="form-stack">
+            <div class="field-row">
+              <label>
+                <span>GHG Scope</span>
+                <select id="em-scope" required>
+                  <option value="1">Scope 1 (Direct)</option>
+                  <option value="2">Scope 2 (Purchased Energy)</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Activity</span>
+                <select id="em-activity" required></select>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                <span>Activity Date</span>
+                <input type="date" id="em-date" required />
+              </label>
+
+              <label>
+                <span>Quantity (<span id="em-unit-label">—</span>)</span>
+                <input type="number" id="em-quantity" step="any" min="0.001" placeholder="e.g. 1200" required />
+              </label>
+            </div>
+
+            <!-- Live historical factor preview -->
+            <div id="factor-preview" class="preview-box">
+              Pick an activity and date to preview the historical emission factor that will be used.
+            </div>
+
+            <div class="field-row">
+              <label>
+                <span>Facility</span>
+                <input type="text" id="em-facility" value="Central Steel Plant" placeholder="Plant or site name" />
+              </label>
+
+              <label>
+                <span>Entered By</span>
+                <input type="text" id="em-actor" value="sustainability.analyst" required />
+              </label>
+            </div>
+
+            <label>
+              <span>Notes / Source Document</span>
+              <input type="text" id="em-notes" placeholder="e.g. Fuel issue register #4482" />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Calculate &amp; Save Emission</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Business Metric Submission Form -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Record Business Metric</h2>
+              <p class="muted">Track production volume or headcount used as denominators for Emission Intensity.</p>
+            </div>
+          </div>
+
+          <form id="metric-form" class="form-stack">
+            <label>
+              <span>Metric Name</span>
+              <input type="text" id="bm-name" list="metric-name-suggestions" value="Tons of Steel Produced" required />
+              <datalist id="metric-name-suggestions">
+                <option value="Tons of Steel Produced"></option>
+                <option value="Employees"></option>
+                <option value="Revenue (M USD)"></option>
+              </datalist>
+            </label>
+
+            <div class="field-row">
+              <label>
+                <span>Period End Date</span>
+                <input type="date" id="bm-date" required />
+              </label>
+
+              <label>
+                <span>Value</span>
+                <input type="number" id="bm-value" step="any" min="0" placeholder="e.g. 50000" required />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                <span>Unit</span>
+                <input type="text" id="bm-unit" value="t" placeholder="e.g. t, employee" required />
+              </label>
+
+              <label>
+                <span>Aggregation</span>
+                <select id="bm-agg">
+                  <option value="sum">Sum across period (e.g. production)</option>
+                  <option value="average">Average across period (e.g. headcount)</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Entered By</span>
+              <input type="text" id="bm-actor" value="sustainability.analyst" required />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Business Metric</button>
+            </div>
+          </form>
+
+          <hr class="divider" />
+          <h3 class="section-subhead">Recent Business Metrics</h3>
+          <div class="table-wrap compact">
+            <table class="data-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Metric</th>
+                  <th class="num">Value</th>
+                  <th>Unit</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Records & Manual Overrides -->
+    <section id="tab-records" class="tab-panel">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Emission Records</h2>
+            <p class="muted">Every record stores the exact factor version valid on its activity date. Manual overrides are fully audited.</p>
+          </div>
+          <div class="filters">
+            <select id="rec-scope-filter">
+              <option value="">All Scopes</option>
+              <option value="1">Scope 1</option>
+              <option value="2">Scope 2</option>
+            </select>
+            <select id="rec-override-filter">
+              <option value="">All Records</option>
+              <option value="true">Overridden Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="records-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Scope</th>
+                <th>Activity</th>
+                <th class="num">Quantity</th>
+                <th>Factor Used</th>
+                <th class="num">Calculated (kgCO₂e)</th>
+                <th class="num">Reported (kgCO₂e)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="records-footer"></div>
+      </article>
+    </section>
+
+    <!-- Versioned Emission Factors -->
+    <section id="tab-factors" class="tab-panel">
+      <div class="two-col factors-layout">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Versioned Emission Factors</h2>
+              <p class="muted">Expired factors are retained so historical calculations remain accurate and reproducible.</p>
+            </div>
+            <select id="factor-status-filter">
+              <option value="">All Versions</option>
+              <option value="active">Active</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="factors-table">
+              <thead>
+                <tr>
+                  <th>Activity</th>
+                  <th>Scope</th>
+                  <th>Ver</th>
+                  <th class="num">Factor</th>
+                  <th>Validity Window</th>
+                  <th>Status</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Publish New Factor Version</h2>
+              <p class="muted">Supersedes the current open-ended version the day before the new start date.</p>
+            </div>
+          </div>
+
+          <form id="factor-form" class="form-stack">
+            <label>
+              <span>Activity</span>
+              <select id="ef-activity" required></select>
+            </label>
+
+            <label>
+              <span>CO₂e per Unit (kgCO₂e)</span>
+              <input type="number" id="ef-value" step="any" min="0" placeholder="e.g. 2.65" required />
+            </label>
+
+            <div class="field-row">
+              <label>
+                <span>Valid From</span>
+                <input type="date" id="ef-from" required />
+              </label>
+              <label>
+                <span>Valid To (optional)</span>
+                <input type="date" id="ef-to" />
+              </label>
+            </div>
+
+            <label>
+              <span>Reference Source</span>
+              <input type="text" id="ef-source" placeholder="e.g. DEFRA 2026 Conversion Factors" required />
+            </label>
+
+            <label>
+              <span>Notes</span>
+              <input type="text" id="ef-notes" placeholder="Optional explanation" />
+            </label>
+
+            <label>
+              <span>Published By</span>
+              <input type="text" id="ef-actor" value="sustainability.lead" required />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Publish Factor Version</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- Audit Trail -->
+    <section id="tab-audit" class="tab-panel">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Audit Trail</h2>
+            <p class="muted">Append-only log of manual overrides, record entries, factor updates, and metric changes.</p>
+          </div>
+          <div class="filters">
+            <select id="audit-action-filter">
+              <option value="">All Actions</option>
+              <option value="OVERRIDE">Overrides</option>
+              <option value="OVERRIDE_REVERTED">Reverted Overrides</option>
+              <option value="CREATE">Created</option>
+              <option value="SUPERSEDED">Superseded Factors</option>
+              <option value="UPDATE">Updates</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="audit-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Action</th>
+                <th>Entity</th>
+                <th>Field</th>
+                <th>Old Value</th>
+                <th>New Value</th>
+                <th>Reason</th>
+                <th>By</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Manual Override Modal -->
+  <div id="override-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="card-head">
+        <div>
+          <h2 id="modal-title">Manual Override</h2>
+          <p class="muted" id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="btn-icon" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="override-form" class="form-stack">
+        <input type="hidden" id="ov-id" />
+        <div class="field-row">
+          <label>
+            <span>Correct Quantity</span>
+            <input type="number" id="ov-quantity" step="any" min="0.001" />
+          </label>
+          <label>
+            <span>Correct Activity Date</span>
+            <input type="date" id="ov-date" />
+          </label>
+        </div>
+
+        <label>
+          <span>Manual Override CO₂e (kgCO₂e, optional)</span>
+          <input type="number" id="ov-co2e" step="any" min="0" placeholder="Leave blank to use calculated value" />
+        </label>
+
+        <label>
+          <span>Reason for Override (required for audit trail)</span>
+          <textarea id="ov-reason" rows="2" minlength="5" required placeholder="e.g. Verified supplier meter reading supersedes estimate"></textarea>
+        </label>
+
+        <label>
+          <span>Changed By</span>
+          <input type="text" id="ov-actor" value="sustainability.lead" required />
+        </label>
+
+        <div class="form-actions split">
+          <button type="button" class="btn btn-secondary hidden" id="ov-revert-btn">Revert Manual Override</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-ghost" id="ov-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Override</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
