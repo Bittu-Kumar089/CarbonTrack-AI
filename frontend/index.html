@@ -11,20 +11,20 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">CO₂</span>
-        <div>
+        <div class="brand-row">
           <h1>CarbonTrack</h1>
-          <p class="subtitle">GHG Protocol Reporting &amp; Analytics (Scope 1 &amp; 2)</p>
+          <span class="plant-tag">Central Steel Plant</span>
         </div>
+        <p class="subtitle">Scope 1 &amp; 2 GHG Inventory and Emissions Analytics</p>
       </div>
 
       <div class="topbar-controls">
         <label class="inline-control">
-          <span>Reporting Year</span>
+          <span>Year</span>
           <select id="year-select"></select>
         </label>
         <label class="inline-control">
-          <span>Intensity Denominator</span>
+          <span>Intensity by</span>
           <select id="metric-select"></select>
         </label>
       </div>
@@ -47,25 +47,25 @@
       <div id="dashboard-notice" class="banner hidden"></div>
 
       <div class="kpi-grid">
-        <article class="card kpi-card">
-          <div class="kpi-label">Total Emissions (Scope 1 &amp; 2)</div>
+        <article class="card kpi-card kpi-total">
+          <div class="kpi-label">Total Emissions</div>
           <div class="kpi-value" id="kpi-total">—</div>
           <div class="kpi-meta" id="kpi-total-delta">Loading…</div>
         </article>
 
-        <article class="card kpi-card">
-          <div class="kpi-label">Scope 1 (Direct)</div>
+        <article class="card kpi-card kpi-scope1">
+          <div class="kpi-label">Scope 1 · Direct</div>
           <div class="kpi-value" id="kpi-scope1">—</div>
           <div class="kpi-meta" id="kpi-scope1-delta">—</div>
         </article>
 
-        <article class="card kpi-card">
-          <div class="kpi-label">Scope 2 (Purchased Energy)</div>
+        <article class="card kpi-card kpi-scope2">
+          <div class="kpi-label">Scope 2 · Purchased Energy</div>
           <div class="kpi-value" id="kpi-scope2">—</div>
           <div class="kpi-meta" id="kpi-scope2-delta">—</div>
         </article>
 
-        <article class="card kpi-card kpi-highlight">
+        <article class="card kpi-card kpi-intensity">
           <div class="kpi-label" id="kpi-intensity-label">Emission Intensity</div>
           <div class="kpi-value" id="kpi-intensity">—</div>
           <div class="kpi-meta" id="kpi-intensity-delta">—</div>
@@ -76,10 +76,10 @@
         <article class="card chart-card">
           <div class="card-head">
             <div>
-              <h2>Year-over-Year Emissions by Scope</h2>
-              <p class="muted">Stacked Scope 1 &amp; Scope 2 totals (tCO₂e)</p>
+              <h2>Year-over-Year Emissions</h2>
+              <p class="muted">Scope 1 &amp; Scope 2 totals (tCO₂e)</p>
             </div>
-            <span class="badge" id="yoy-badge">—</span>
+            <span class="card-meta" id="yoy-badge">—</span>
           </div>
           <div class="chart-wrap">
             <canvas id="chart-yoy"></canvas>
@@ -89,10 +89,10 @@
         <article class="card chart-card">
           <div class="card-head">
             <div>
-              <h2>Emission Hotspots by Source</h2>
-              <p class="muted">Share of total emissions across activities</p>
+              <h2>Emissions by Source</h2>
+              <p class="muted">Share of total footprint across plant activities</p>
             </div>
-            <span class="badge" id="hotspot-badge">—</span>
+            <span class="card-meta" id="hotspot-badge">—</span>
           </div>
           <div class="chart-wrap">
             <canvas id="chart-hotspots"></canvas>
@@ -103,9 +103,9 @@
           <div class="card-head">
             <div>
               <h2>Monthly Emissions Trend</h2>
-              <p class="muted">Monthly Scope 1, Scope 2, and combined emissions (tCO₂e)</p>
+              <p class="muted">Monthly Scope 1, Scope 2, and combined totals (tCO₂e)</p>
             </div>
-            <span class="badge" id="trend-badge">—</span>
+            <span class="card-meta" id="trend-badge">—</span>
           </div>
           <div class="chart-wrap chart-wrap-tall">
             <canvas id="chart-trend"></canvas>
@@ -192,7 +192,7 @@
 
               <label>
                 <span>Entered By</span>
-                <input type="text" id="em-actor" value="sustainability.analyst" required />
+                <input type="text" id="em-actor" value="bittu.kumar" required />
               </label>
             </div>
 
@@ -256,7 +256,7 @@
 
             <label>
               <span>Entered By</span>
-              <input type="text" id="bm-actor" value="sustainability.analyst" required />
+              <input type="text" id="bm-actor" value="bittu.kumar" required />
             </label>
 
             <div class="form-actions">
@@ -402,7 +402,7 @@
 
             <label>
               <span>Published By</span>
-              <input type="text" id="ef-actor" value="sustainability.lead" required />
+              <input type="text" id="ef-actor" value="bittu.kumar" required />
             </label>
 
             <div class="form-actions">
@@ -454,6 +454,11 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <span>Central Steel Plant · GHG Protocol Corporate Standard (Scope 1 &amp; 2)</span>
+    <span>Factor sources: IPCC 2006, DEFRA, CEA India · <a href="/docs" style="color: inherit;">API Docs</a></span>
+  </footer>
+
   <!-- Manual Override Modal -->
   <div id="override-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-backdrop"></div>
@@ -491,7 +496,7 @@
 
         <label>
           <span>Changed By</span>
-          <input type="text" id="ov-actor" value="sustainability.lead" required />
+          <input type="text" id="ov-actor" value="bittu.kumar" required />
         </label>
 
         <div class="form-actions split">

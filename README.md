@@ -1,34 +1,34 @@
 # CarbonTrack
 
-A Greenhouse Gas (GHG) Protocol emissions tracking and reporting prototype for **Scope 1 (direct)** and **Scope 2 (purchased energy)** activities. It handles versioned historical emission factors, business-metric intensity calculations, manual overrides with an audit trail, and an interactive web dashboard.
+CarbonTrack is a GHG Protocol emissions reporting and analytics platform built around a steel plant's **Scope 1 (direct)** and **Scope 2 (purchased energy)** inventory.
 
-## Architecture & Tech Stack
+The main goal while building it was getting the accounting details right: picking the exact emission factor that was valid on the date an activity happened (not just whatever factor is newest), keeping manual overrides non-destructive with a full audit log, and tying emissions to real business metrics like tonnes of steel produced and headcount.
+
+## Stack & Architecture
 
 ```mermaid
 flowchart LR
-    Browser["Web Dashboard<br/>(HTML / CSS / JS + Chart.js)"]
-    API["FastAPI Backend<br/>(REST API + Static Files)"]
-    Services["Domain Services<br/>Calculator, Factor Versioning,<br/>Overrides, Audit, Analytics"]
-    DB[("SQLite / PostgreSQL<br/>via SQLAlchemy")]
-    Seed["Seed CSVs<br/>(Activities, Factors,<br/>History & Metrics)"]
+    Browser["Web App<br/>(HTML, CSS, JS + Chart.js)"]
+    API["FastAPI Server<br/>(REST API + Static UI)"]
+    Services["Core Logic<br/>Calculator, Factor Versioning,<br/>Overrides, Audit, Analytics"]
+    DB[("SQLite / PostgreSQL<br/>(SQLAlchemy 2.0)")]
+    Seed["Seed CSVs<br/>(Activities, Factors,<br/>Metrics & History)"]
 
-    Browser <-->|"JSON over HTTP (/api/*)"| API
+    Browser <-->|"/api/* JSON"| API
     API --> Services
     Services <--> DB
-    Seed -->|"Loaded on first startup"| DB
+    Seed -->|"Loaded on first start"| DB
 ```
 
-| Layer | Stack | Notes |
-|---|---|---|
-| Backend API | FastAPI + Pydantic v2 | Request validation, OpenAPI docs at `/docs`, and clean split between routes and service logic. |
-| Database & ORM | SQLAlchemy 2.0 + SQLite | Works out of the box locally and in Docker. Set `DATABASE_URL` to a PostgreSQL URI to switch databases without changing code. |
-| Frontend | Vanilla HTML/CSS/JS + Chart.js | Served directly by FastAPI on port `8000` so everything runs in one container with no separate build step or CORS setup. |
-| Tests | Pytest + FastAPI `TestClient` | Runs against an in-memory SQLite database to verify factor versioning, overrides, audit logging, and analytics calculations. |
-| Deployment | Docker & Docker Compose | Single-command build and run with a named volume for SQLite persistence. |
+Why this stack:
+- **FastAPI + Pydantic v2:** keeps request validation tight and gives interactive API docs at `/docs` for free. Route handlers stay thin and call into `backend/services/`.
+- **SQLAlchemy 2.0 + SQLite:** runs with zero external setup locally and inside Docker. Switching to PostgreSQL is just changing `DATABASE_URL`.
+- **Vanilla HTML/CSS/JS + Chart.js:** FastAPI serves the `frontend/` folder directly on port `8000`, so the whole app ships in one container with no separate frontend build step or CORS headaches.
+- **Pytest:** tests run against an isolated in-memory SQLite database so every run is fast and repeatable.
 
-## Data Model
+## Database Schema
 
-All emissions are stored in **kgCO2e** and converted to **tCO2e** on charts where totals are large.
+All emissions are stored in **kgCO2e** and shown in **tCO2e** on charts where the numbers get large.
 
 ```mermaid
 erDiagram
@@ -93,81 +93,81 @@ erDiagram
     }
 ```
 
-### Design Notes
+How the core logic works:
+- **Historical accuracy:** every row in `emission_factors` has an inclusive `valid_from` and `valid_to` window (including expired 2022-2025 versions). When an activity is submitted, the calculator looks up the version active on `activity_date`. If someone logs a 2023 diesel invoice today, it uses the 2023 DEFRA factor, not 2026's.
+- **Manual overrides & audit trail:** `emission_records` keeps `calculated_co2e_kg` untouched alongside `override_co2e_kg` and the effective `co2e_kg`. Any override or revert requires a `reason` and `changed_by`, and writes field-level entries to `audit_log` inside the same database transaction.
+- **Business metric aggregation:** `business_metrics` tracks whether a metric should be summed across a period (`Tons of Steel Produced` -> `sum`) or averaged (`Employees` -> `average`) so yearly headcount doesn't accidentally get multiplied by 12.
 
-- **Date-aware factor lookup:** `emission_factors` keeps versioned rows with inclusive `valid_from` and `valid_to` dates (including expired 2022-2025 factors). When a new emission record is submitted, the calculator looks up the factor that was valid on `activity_date` rather than using the latest row.
-- **Audited manual overrides:** `emission_records` keeps `calculated_co2e_kg` separate from `override_co2e_kg` and the effective `co2e_kg`. Every override or revert requires a `reason` and `changed_by`, and writes field-level entries to `audit_log` in the same transaction.
-- **Intensity denominators:** `business_metrics` supports both cumulative metrics (`aggregation = "sum"`, like *Tons of Steel Produced*) and point-in-time metrics (`aggregation = "average"`, like *Employees*).
+## Seed Data (Central Steel Plant)
 
-## API Reference
+The sample data in `backend/seed_data/` is modelled on the **Central Steel Plant** GHG workbook (Pellet Plant, DRI kilns, SMS, Rolling Mill, EAF, and Utilities):
+- **9 master activities** across Scope 1 (Bituminous Coal, Natural Gas, Furnace Oil, LPG, Diesel, Limestone calcination, Refrigerant R-410A) and Scope 2 (Grid Electricity, Purchased Steam).
+- **31 versioned emission factors** (IPCC 2006, DEFRA 2022-2026, CEA India FY2022-27 grid factors, and supplier lab analyses), including expired past-year versions.
+- **3 years of monthly activity data (2024-2026)** plus monthly `Tons of Steel Produced` (~45k-50k t/month) and `Employees` figures.
+- On startup, `backend/seed.py` pushes the sample activity rows through the actual calculation engine rather than inserting pre-computed totals.
 
-Swagger UI is available at `http://localhost:8000/docs` once the server is running.
+## API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/health` | Health check |
-| `GET` | `/api/activities` | List master activities (optional `scope` filter) |
-| `GET` | `/api/factors` | List versioned emission factors (`active`, `expired`, `upcoming`) |
-| `GET` | `/api/factors/resolve` | Preview the factor valid for an `activity_id` on `on_date` |
-| `POST` | `/api/factors` | Publish a new factor version (closes the previous open version) |
-| `POST` | `/api/emissions/scope-1` | Log a Scope 1 (direct) emission record |
-| `POST` | `/api/emissions/scope-2` | Log a Scope 2 (purchased energy) emission record |
-| `GET` | `/api/emissions` | Query emission records (`scope`, `year`, `overridden`) |
-| `PATCH` | `/api/emissions/{id}/override` | Override quantity, date, or `co2e_kg` (audited) |
-| `POST` | `/api/emissions/{id}/override/revert` | Revert a manual `co2e_kg` override back to calculated value |
-| `GET` | `/api/emissions/{id}/audit` | Change history for one emission record |
-| `POST` | `/api/business-metrics` | Create or update a business metric (accepts `date` or `metric_date`) |
-| `GET` | `/api/analytics/yoy` | Year-over-Year Scope 1 & 2 totals |
-| `GET` | `/api/analytics/intensity` | Emission intensity (`kgCO2e / unit` of business metric) |
-| `GET` | `/api/analytics/hotspots` | Top emission sources ranked with cumulative Pareto share |
-| `GET` | `/api/analytics/monthly-trend` | Monthly emissions breakdown across the year |
-| `GET` | `/api/audit-log` | Global append-only audit trail |
+Full interactive Swagger docs are at `http://localhost:8000/docs`.
 
-## Dashboard Views
+- `GET /api/health` — basic health check
+- `GET /api/activities` — list master activities (filter by `scope`)
+- `GET /api/factors` — list versioned factors (`status=active|expired|upcoming`)
+- `GET /api/factors/resolve` — preview which factor applies for an `activity_id` on `on_date`
+- `POST /api/factors` — publish a new factor version (auto-closes the previous open version)
+- `POST /api/emissions/scope-1` — record a Scope 1 emission
+- `POST /api/emissions/scope-2` — record a Scope 2 emission
+- `GET /api/emissions` — list/filter emission records (`scope`, `year`, `overridden`)
+- `PATCH /api/emissions/{id}/override` — override quantity, date, or `co2e_kg` (logged to `audit_log`)
+- `POST /api/emissions/{id}/override/revert` — drop a manual override and fall back to the calculated value
+- `GET /api/emissions/{id}/audit` — full change history for a single record
+- `POST /api/business-metrics` — add or update a business metric (accepts `date` or `metric_date`)
+- `GET /api/analytics/yoy` — Year-over-Year Scope 1 & 2 comparison
+- `GET /api/analytics/intensity` — emission intensity (`kgCO2e / unit` of business metric)
+- `GET /api/analytics/hotspots` — emissions broken down by source with Pareto cumulative share
+- `GET /api/analytics/monthly-trend` — 12-month emissions trend
+- `GET /api/audit-log` — global append-only audit log
 
-The web app at `http://localhost:8000` is driven by the analytics endpoints and includes:
+## Dashboard
 
-1. **Year-over-Year Stacked Bar Chart:** Compares Scope 1 and Scope 2 totals between the selected year and the prior year.
-2. **Emission Hotspot Donut Chart:** Shows percentage share by source alongside a Pareto breakdown table highlighting top 80% contributors.
-3. **Emission Intensity KPI Card:** Displays `kgCO2e / unit` (switchable between *Tons of Steel Produced* and *Employees*) with YoY change.
-4. **Monthly Trend Line Chart:** Tracks Scope 1, Scope 2, and combined monthly emissions across all 12 months.
+Opening `http://localhost:8000` loads the single-page dashboard backed by the analytics endpoints:
+- **KPI strip:** Total emissions, Scope 1, Scope 2, and **Emission Intensity** (`kgCO2e/t` of steel or `kgCO2e/employee`) with YoY deltas.
+- **Year-over-Year Stacked Bar Chart:** compares Scope 1 and Scope 2 totals against the prior year.
+- **Emissions by Source Donut Chart + Pareto Table:** shows each source's percentage share and flags the top 80% contributors.
+- **Monthly Trend Line Chart:** plots monthly Scope 1, Scope 2, and combined emissions across the year.
+- **Workflow tabs:** Submit Data (Scope 1/2 form with live historical factor preview + business metrics form), Records & Overrides, Emission Factors, and Audit Trail.
 
-Other tabs cover Scope 1 & 2 data entry (with live historical factor preview), business metric entry, inline manual overrides, factor version publishing, and the audit log.
+## Running Locally
 
-## Getting Started
-
-### Using Docker
+### Option 1: Docker
 
 ```bash
 docker compose up --build -d
 ```
 
-Open `http://localhost:8000` in your browser (API docs at `http://localhost:8000/docs`).
+Then open `http://localhost:8000` (API docs at `http://localhost:8000/docs`).
 
-To stop the container:
+To stop:
 
 ```bash
 docker compose down
 ```
 
-### Local Python Setup
+### Option 2: Local Python
 
 ```bash
-# 1. Create and activate a virtual environment
 python -m venv .venv
-# Windows (PowerShell):
+
+# Windows (PowerShell)
 .\.venv\Scripts\Activate.ps1
-# macOS / Linux:
+# macOS / Linux
 source .venv/bin/activate
 
-# 2. Install dependencies
 pip install -r requirements.txt
-
-# 3. Run the server (creates tables and seeds sample data on first start)
 uvicorn backend.main:app --reload --port 8000
 ```
 
-To reset and re-seed the local SQLite database:
+If you want to wipe and re-seed the local SQLite database:
 
 ```bash
 python -m backend.seed --reset
