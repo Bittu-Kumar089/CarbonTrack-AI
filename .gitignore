@@ -8,15 +8,13 @@ __pycache__/
 
 # Environment and secrets
 .env
-.streamlit/secrets.toml
 
-# Database
+# Local database & backups
 *.db
-
-# Logs
 *.log
+.legacy/
 
-# Company source and processed data
+# Raw workbook / processed exports
 data/raw/
 data/processed/
 

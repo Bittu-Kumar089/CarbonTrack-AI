@@ -1,11 +1,13 @@
-
 .venv/
+.legacy/
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
 .git/
 .gitignore
 *.db
+*.log
 data/raw/
 data/processed/
 .vscode/

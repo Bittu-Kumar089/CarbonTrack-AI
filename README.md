@@ -1,309 +1,180 @@
-# 🌱 CarbonTrack AI — Carbon Emissions Reporting Platform
+# CarbonTrack
 
-<p align="center">
+A Greenhouse Gas (GHG) Protocol emissions tracking and reporting prototype for **Scope 1 (direct)** and **Scope 2 (purchased energy)** activities. It handles versioned historical emission factors, business-metric intensity calculations, manual overrides with an audit trail, and an interactive web dashboard.
 
-**AI-Assisted Carbon Emissions Monitoring & Analytics**
+## Architecture & Tech Stack
 
-[🚀 Live Application](https://carbontrack-ai.streamlit.app/) · [💻 GitHub Repository](https://github.com/Bittu-Kumar089/CarbonTrack-AI)
+```mermaid
+flowchart LR
+    Browser["Web Dashboard<br/>(HTML / CSS / JS + Chart.js)"]
+    API["FastAPI Backend<br/>(REST API + Static Files)"]
+    Services["Domain Services<br/>Calculator, Factor Versioning,<br/>Overrides, Audit, Analytics"]
+    DB[("SQLite / PostgreSQL<br/>via SQLAlchemy")]
+    Seed["Seed CSVs<br/>(Activities, Factors,<br/>History & Metrics)"]
 
-</p>
-
----
-
-## 🚀 Live Application
-
-**Explore CarbonTrack AI:** https://carbontrack-ai.streamlit.app/
-
-A carbon emissions reporting platform featuring emissions analytics, scope-wise reporting, emission hotspots, monthly trends, emission intensity, and year-over-year comparisons.
-
-> **Note:** The publicly hosted portfolio dashboard uses illustrative sample data, not confidential company records.
-
-
-
-## 1. Project Overview
-
-CarbonTrack AI is a Carbon Emissions Reporting Platform designed to help organizations record, calculate, analyze, and visualize greenhouse gas (GHG) emissions.
-
-The platform manages Scope 1, Scope 2, and Scope 3 emission records and provides analytics through an interactive dashboard.
-
-**Emission Calculation Formula:**
-
-GHG Emissions = Activity Data × Emission Factor
-
-## 2. Project Objectives
-
-- Record and manage Scope 1, Scope 2, and Scope 3 emissions.
-- Calculate emissions using emission factors.
-- Provide emission hotspot analysis.
-- Display monthly emission trends.
-- Support emission intensity and year-over-year analysis.
-- Maintain audit logs for important data operations.
-- Identify emission-factor data quality limitations.
-- Provide a dashboard for reporting and visualization.
-
-## 3. Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming Language | Python |
-| Backend Framework | FastAPI |
-| Frontend | Streamlit |
-| Database | SQLite |
-| ORM | SQLAlchemy |
-| Data Processing | Pandas |
-| Data Visualization | Plotly |
-| API Testing | Pytest |
-| Containerization | Docker |
-| Container Management | Docker Compose |
-| Version Control | Git and GitHub |
-
-## 4. Main Features
-
-### Emission Management
-- Scope 1 emission records.
-- Scope 2 emission records.
-- Scope 3 company-provided records.
-- Emission factor lookup.
-- Emission calculation and validation.
-
-### Analytics and Reporting
-- Total emission summary.
-- Scope-wise emission distribution.
-- Emission hotspot analysis.
-- Monthly emission trend.
-- Emission intensity KPI.
-- Year-over-year comparison.
-
-### Data Quality
-- Emission-factor validity status.
-- Missing historical effective-date identification.
-- Pending-review status for unmatched emission factors.
-- Separation of company data and illustrative demo analytics.
-
-### Audit and Tracking
-- Audit log records.
-- Business metric management.
-- Emission factor validity updates.
-
-## 5. Project Architecture
-
-The application follows a frontend-backend architecture.
-
-```text
-CarbonTrack AI
-│
-├── frontend/
-│   └── app.py
-│
-├── backend/
-│   ├── main.py
-│   ├── database.py
-│   ├── models.py
-│   ├── seed_demo_data.py
-│   ├── services/
-│   └── tests/
-│
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── docs/
-│
-├── tests/
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-├── .gitignore
-└── README.md
+    Browser <-->|"JSON over HTTP (/api/*)"| API
+    API --> Services
+    Services <--> DB
+    Seed -->|"Loaded on first startup"| DB
 ```
 
-## 6. Database Design
-
-The application uses SQLite with SQLAlchemy ORM.
-
-Main database tables:
-
-| Table | Purpose |
-|---|---|
-| emission_records | Stores emission activity records |
-| emission_factors | Stores emission factor information |
-| business_metrics | Stores business production metrics |
-| audit_logs | Stores audit information |
-
-**Database separation:**
-
-- `carbontrack.db` – Primary company database.
-- `carbontrack_demo.db` – Separate illustrative demo database.
-
-Company-provided records are preserved as the primary data source.
-
-## 7. Company Data
-
-The company-provided workbook is:
-
-`GHG Sheet.xlsx`
-
-Imported company data:
-
-| Scope | Records |
-|---|---:|
-| Scope 1 | 123 |
-| Scope 2 | 18 |
-| Scope 3 | 120 |
-| **Total** | **261** |
-
-The original workbook is maintained separately and is not included in the GitHub repository.
-
-Additional test submissions may increase the live database record count.
-
-## 8. API Endpoints
-
-| Method | Endpoint | Purpose |
+| Layer | Stack | Notes |
 |---|---|---|
-| GET | /health | Backend health check |
-| GET | /api/emissions | Retrieve emission records |
-| GET | /api/summary | Scope-wise summary |
-| GET | /api/analytics/hotspots | Emission hotspot analysis |
-| GET | /api/analytics/monthly-trend | Monthly emission trend |
-| GET | /api/analytics/emission-intensity | Demo emission intensity |
-| GET | /api/analytics/year-over-year | Demo year-over-year comparison |
-| GET | /api/analytics/factor-validity-status | Factor validity summary |
-| GET | /api/audit-logs | Retrieve audit logs |
-| POST | /api/business-metrics | Add business metric |
+| Backend API | FastAPI + Pydantic v2 | Request validation, OpenAPI docs at `/docs`, and clean split between routes and service logic. |
+| Database & ORM | SQLAlchemy 2.0 + SQLite | Works out of the box locally and in Docker. Set `DATABASE_URL` to a PostgreSQL URI to switch databases without changing code. |
+| Frontend | Vanilla HTML/CSS/JS + Chart.js | Served directly by FastAPI on port `8000` so everything runs in one container with no separate build step or CORS setup. |
+| Tests | Pytest + FastAPI `TestClient` | Runs against an in-memory SQLite database to verify factor versioning, overrides, audit logging, and analytics calculations. |
+| Deployment | Docker & Docker Compose | Single-command build and run with a named volume for SQLite persistence. |
 
-Additional endpoints support emission submissions, factor lookup, and factor validity updates.
+## Data Model
 
-## 9. Dashboard Visualizations
+All emissions are stored in **kgCO2e** and converted to **tCO2e** on charts where totals are large.
 
-The dashboard includes:
+```mermaid
+erDiagram
+    activities ||--o{ emission_factors : "has versions"
+    activities ||--o{ emission_records : "logged for"
+    emission_factors ||--o{ emission_records : "applied to"
 
-1. Emission hotspot donut chart.
-2. Emission intensity KPI.
-3. Monthly emission trend line chart.
-4. Year-over-year stacked bar chart.
-5. Scope-wise emission summary.
-6. Historical emission-factor validity status.
+    activities {
+        int id PK
+        string code UK
+        string name
+        int scope "1, 2, or 3"
+        string category
+        string unit
+    }
 
-**Data interpretation:** Company-provided records are used for primary reporting. Demo intensity and year-over-year calculations are illustrative and must not be interpreted as verified company performance.
+    emission_factors {
+        int id PK
+        int activity_id FK
+        int version
+        numeric co2e_per_unit
+        string unit
+        string source
+        date valid_from
+        date valid_to "NULL if active"
+    }
 
-## 10. Data Quality Limitations
+    emission_records {
+        int id PK
+        int activity_id FK
+        int factor_id FK
+        date activity_date
+        numeric quantity
+        numeric factor_value "snapshot"
+        numeric calculated_co2e_kg
+        numeric override_co2e_kg "nullable"
+        numeric co2e_kg "effective reported value"
+        string facility
+        string entered_by
+    }
 
-- Some emission factor units require scientific verification.
-- Historical effective dates are unavailable for the original company emission factors.
-- Scope 1 and Scope 2 data is insufficient for reliable year-over-year comparison.
-- Actual emission intensity requires verified company production data.
-- Demo intensity and year-over-year figures are illustrative only.
-- Arithmetic validation does not guarantee scientific correctness.
+    audit_log {
+        int id PK
+        string entity_type
+        int entity_id
+        string action
+        string field_name
+        text old_value
+        text new_value
+        text reason
+        string changed_by
+        datetime changed_at
+    }
 
-## 11. Installation and Local Execution
-
-### Step 1: Clone the Repository
-
-```powershell
-git clone https://github.com/Bittu-Kumar089/CarbonTrack-AI.git
-cd CarbonTrack-AI
+    business_metrics {
+        int id PK
+        date metric_date
+        string metric_name
+        numeric value
+        string unit
+        string aggregation "sum | average"
+    }
 ```
 
-### Step 2: Create Virtual Environment
+### Design Notes
 
-```powershell
-python -m venv .venv
+- **Date-aware factor lookup:** `emission_factors` keeps versioned rows with inclusive `valid_from` and `valid_to` dates (including expired 2022-2025 factors). When a new emission record is submitted, the calculator looks up the factor that was valid on `activity_date` rather than using the latest row.
+- **Audited manual overrides:** `emission_records` keeps `calculated_co2e_kg` separate from `override_co2e_kg` and the effective `co2e_kg`. Every override or revert requires a `reason` and `changed_by`, and writes field-level entries to `audit_log` in the same transaction.
+- **Intensity denominators:** `business_metrics` supports both cumulative metrics (`aggregation = "sum"`, like *Tons of Steel Produced*) and point-in-time metrics (`aggregation = "average"`, like *Employees*).
+
+## API Reference
+
+Swagger UI is available at `http://localhost:8000/docs` once the server is running.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/activities` | List master activities (optional `scope` filter) |
+| `GET` | `/api/factors` | List versioned emission factors (`active`, `expired`, `upcoming`) |
+| `GET` | `/api/factors/resolve` | Preview the factor valid for an `activity_id` on `on_date` |
+| `POST` | `/api/factors` | Publish a new factor version (closes the previous open version) |
+| `POST` | `/api/emissions/scope-1` | Log a Scope 1 (direct) emission record |
+| `POST` | `/api/emissions/scope-2` | Log a Scope 2 (purchased energy) emission record |
+| `GET` | `/api/emissions` | Query emission records (`scope`, `year`, `overridden`) |
+| `PATCH` | `/api/emissions/{id}/override` | Override quantity, date, or `co2e_kg` (audited) |
+| `POST` | `/api/emissions/{id}/override/revert` | Revert a manual `co2e_kg` override back to calculated value |
+| `GET` | `/api/emissions/{id}/audit` | Change history for one emission record |
+| `POST` | `/api/business-metrics` | Create or update a business metric (accepts `date` or `metric_date`) |
+| `GET` | `/api/analytics/yoy` | Year-over-Year Scope 1 & 2 totals |
+| `GET` | `/api/analytics/intensity` | Emission intensity (`kgCO2e / unit` of business metric) |
+| `GET` | `/api/analytics/hotspots` | Top emission sources ranked with cumulative Pareto share |
+| `GET` | `/api/analytics/monthly-trend` | Monthly emissions breakdown across the year |
+| `GET` | `/api/audit-log` | Global append-only audit trail |
+
+## Dashboard Views
+
+The web app at `http://localhost:8000` is driven by the analytics endpoints and includes:
+
+1. **Year-over-Year Stacked Bar Chart:** Compares Scope 1 and Scope 2 totals between the selected year and the prior year.
+2. **Emission Hotspot Donut Chart:** Shows percentage share by source alongside a Pareto breakdown table highlighting top 80% contributors.
+3. **Emission Intensity KPI Card:** Displays `kgCO2e / unit` (switchable between *Tons of Steel Produced* and *Employees*) with YoY change.
+4. **Monthly Trend Line Chart:** Tracks Scope 1, Scope 2, and combined monthly emissions across all 12 months.
+
+Other tabs cover Scope 1 & 2 data entry (with live historical factor preview), business metric entry, inline manual overrides, factor version publishing, and the audit log.
+
+## Getting Started
+
+### Using Docker
+
+```bash
+docker compose up --build -d
 ```
 
-### Step 3: Activate Virtual Environment
+Open `http://localhost:8000` in your browser (API docs at `http://localhost:8000/docs`).
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+To stop the container:
 
-### Step 4: Install Dependencies
-
-```powershell
-pip install -r requirements.txt
-```
-
-### Step 5: Start Backend
-
-```powershell
-python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8010
-```
-
-### Step 6: Start Frontend
-
-Open another PowerShell terminal:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-streamlit run frontend/app.py --server.port 8501
-```
-
-### Step 7: Open Application
-
-- Frontend: http://localhost:8501
-- Backend API: http://127.0.0.1:8010
-- API Documentation: http://127.0.0.1:8010/docs
-
-**Note:** The original company workbook and database are not included in the public repository. Configure the required local data and database before running the complete company-data workflow.
-
-## 12. Docker Deployment
-
-Build and start the application:
-
-```powershell
-docker compose up -d --build
-```
-
-Check running containers:
-
-```powershell
-docker ps
-```
-
-Check application logs:
-
-```powershell
-docker compose logs -f
-```
-
-Access the application:
-
-- Frontend: http://localhost:8501
-- Backend: http://localhost:8010
-- API Documentation: http://localhost:8010/docs
-
-Stop the application:
-
-```powershell
+```bash
 docker compose down
 ```
 
-## 13. Testing
+### Local Python Setup
 
-Run automated tests:
+```bash
+# 1. Create and activate a virtual environment
+python -m venv .venv
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+source .venv/bin/activate
 
-```powershell
-python -m pytest -v
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Run the server (creates tables and seeds sample data on first start)
+uvicorn backend.main:app --reload --port 8000
 ```
 
-The current test suite has passed 15 tests.
+To reset and re-seed the local SQLite database:
 
-## 14. Data Privacy and Repository Safety
+```bash
+python -m backend.seed --reset
+```
 
-- Database files are excluded using `.gitignore`.
-- Original company source data is excluded from Git tracking.
-- Environment files and secrets are excluded.
-- Demo data is maintained separately from company records.
-- Original company records must not be overwritten by illustrative data.
+## Running Tests
 
-## 15. Project Objective
-
-The objective of CarbonTrack AI is to provide a structured platform for greenhouse gas emission reporting, data management, analytics, and visualization.
-
-The system combines backend APIs, database management, data quality checks, and an interactive dashboard to support emission reporting workflows.
-
-## 16. Repository
-
-**GitHub:** https://github.com/Bittu-Kumar089/CarbonTrack-AI
-
-**Project:** CarbonTrack AI – Carbon Emissions Reporting Platform
-
+```bash
+pytest -v
+```
