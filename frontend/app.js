@@ -88,6 +88,13 @@ function setupTabs() {
         p.classList.toggle("active", p.id === `tab-${target}`);
       });
 
+      if (btn.dataset.title) {
+        document.getElementById("page-title").textContent = btn.dataset.title;
+      }
+      if (btn.dataset.sub) {
+        document.getElementById("page-sub").textContent = btn.dataset.sub;
+      }
+
       if (target === "records") loadRecords();
       if (target === "factors") loadFactors();
       if (target === "audit") loadAuditLog();
@@ -503,12 +510,18 @@ async function loadRecords() {
 
   const data = await api(`/api/emissions?${params}`);
   const tbody = document.querySelector("#records-table tbody");
+  const shortSection = (facility) => {
+    if (!facility) return "—";
+    return facility.replace(/^Central Steel Plant\s*-\s*/i, "");
+  };
+
   tbody.innerHTML = data.items
     .map(
       (r) => `
       <tr>
         <td class="num">#${r.id}</td>
-        <td>${esc(r.activity_date)}</td>
+        <td class="nowrap">${esc(r.activity_date)}</td>
+        <td class="nowrap">${esc(shortSection(r.facility))}</td>
         <td><span class="badge badge-scope${r.scope}">Scope ${r.scope}</span></td>
         <td>${esc(r.activity_name)}</td>
         <td class="num">${fmtNum(r.quantity, 1)} ${esc(r.unit)}</td>

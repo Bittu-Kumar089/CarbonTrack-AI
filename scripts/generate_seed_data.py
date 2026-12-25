@@ -17,7 +17,17 @@ from pathlib import Path
 OUT_DIR = Path(__file__).resolve().parent.parent / "backend" / "seed_data"
 
 YEARS = (2024, 2025, 2026)
-FACILITY = "Central Steel Plant"
+FACILITY_BY_ACTIVITY = {
+    "bituminous_coal": "Central Steel Plant - DRI",
+    "natural_gas": "Central Steel Plant - Pellet Plant",
+    "fuel_oil": "Central Steel Plant - Rolling Mill",
+    "lpg": "Central Steel Plant - SMS",
+    "diesel": "Central Steel Plant - Pellet Plant",
+    "limestone": "Central Steel Plant - Pellet Plant",
+    "refrigerant_r410a": "Central Steel Plant - Admin Buildings",
+    "grid_electricity": "Central Steel Plant - EAF",
+    "purchased_steam": "Central Steel Plant - Utilities (WDU)",
+}
 BASE_MONTHLY_OUTPUT_T = 45_000
 ANNUAL_OUTPUT_GROWTH = 0.04
 
@@ -107,7 +117,7 @@ def build_rows():
                     "activity_code": code,
                     "activity_date": activity_date,
                     "quantity": _round(quantity, DECIMALS[code]),
-                    "facility": FACILITY,
+                    "facility": FACILITY_BY_ACTIVITY[code],
                     "notes": SOURCE_DOCUMENT[code],
                 })
 
@@ -117,7 +127,7 @@ def build_rows():
                     "activity_code": "refrigerant_r410a",
                     "activity_date": activity_date,
                     "quantity": kg,
-                    "facility": FACILITY,
+                    "facility": FACILITY_BY_ACTIVITY["refrigerant_r410a"],
                     "notes": note,
                 })
 

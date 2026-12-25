@@ -1,296 +1,296 @@
 activity_code,activity_date,quantity,facility,notes
-bituminous_coal,2024-01-15,25937.1,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-01-15,3311.2,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-01-15,257184,Central Steel Plant,Fuel issue register
-lpg,2024-01-15,42089,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-01-15,183758,Central Steel Plant,Fuel issue register
-limestone,2024-01-15,9263.4,Central Steel Plant,Flux consumption log
-grid_electricity,2024-01-15,14470883,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-01-15,20377.6,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-02-15,25229.4,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-02-15,3187.4,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-02-15,243322,Central Steel Plant,Fuel issue register
-lpg,2024-02-15,40491,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-02-15,183751,Central Steel Plant,Fuel issue register
-limestone,2024-02-15,8626.9,Central Steel Plant,Flux consumption log
-grid_electricity,2024-02-15,13970024,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-02-15,19827.4,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-03-15,27554.0,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-03-15,3463.4,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-03-15,270620,Central Steel Plant,Fuel issue register
-lpg,2024-03-15,43572,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-03-15,191499,Central Steel Plant,Fuel issue register
-limestone,2024-03-15,9451.5,Central Steel Plant,Flux consumption log
-grid_electricity,2024-03-15,14954762,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-03-15,20708.3,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-04-15,25509.5,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-04-15,3086.2,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-04-15,243497,Central Steel Plant,Fuel issue register
-lpg,2024-04-15,39491,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-04-15,174057,Central Steel Plant,Fuel issue register
-limestone,2024-04-15,9168.7,Central Steel Plant,Flux consumption log
-grid_electricity,2024-04-15,13506046,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-04-15,19303.2,Central Steel Plant,Steam meter reading
-refrigerant_r410a,2024-04-15,18,Central Steel Plant,Scheduled chiller service
-bituminous_coal,2024-05-15,26903.6,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-05-15,3112.5,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-05-15,245966,Central Steel Plant,Fuel issue register
-lpg,2024-05-15,41108,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-05-15,179808,Central Steel Plant,Fuel issue register
-limestone,2024-05-15,9086.9,Central Steel Plant,Flux consumption log
-grid_electricity,2024-05-15,13983341,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-05-15,19843.7,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-06-15,25009.6,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-06-15,3118.6,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-06-15,235222,Central Steel Plant,Fuel issue register
-lpg,2024-06-15,39229,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-06-15,177546,Central Steel Plant,Fuel issue register
-limestone,2024-06-15,8900.3,Central Steel Plant,Flux consumption log
-grid_electricity,2024-06-15,13395426,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-06-15,20018.6,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-07-15,24461.8,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-07-15,2953.2,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-07-15,230281,Central Steel Plant,Fuel issue register
-lpg,2024-07-15,35806,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-07-15,169533,Central Steel Plant,Fuel issue register
-limestone,2024-07-15,8251.3,Central Steel Plant,Flux consumption log
-grid_electricity,2024-07-15,12265456,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-07-15,19096.9,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-08-15,23680.2,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-08-15,2851.6,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-08-15,220770,Central Steel Plant,Fuel issue register
-lpg,2024-08-15,36029,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-08-15,161291,Central Steel Plant,Fuel issue register
-limestone,2024-08-15,8334.2,Central Steel Plant,Flux consumption log
-grid_electricity,2024-08-15,12823101,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-08-15,18437.4,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-09-15,25534.4,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-09-15,3092.4,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-09-15,244152,Central Steel Plant,Fuel issue register
-lpg,2024-09-15,39411,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-09-15,182748,Central Steel Plant,Fuel issue register
-limestone,2024-09-15,8840.4,Central Steel Plant,Flux consumption log
-grid_electricity,2024-09-15,13535492,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-09-15,19840.0,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-10-15,25707.9,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-10-15,3321.2,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-10-15,246662,Central Steel Plant,Fuel issue register
-lpg,2024-10-15,41772,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-10-15,187711,Central Steel Plant,Fuel issue register
-limestone,2024-10-15,8769.8,Central Steel Plant,Flux consumption log
-grid_electricity,2024-10-15,14558358,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-10-15,20768.0,Central Steel Plant,Steam meter reading
-refrigerant_r410a,2024-10-15,22,Central Steel Plant,Scheduled chiller service
-bituminous_coal,2024-11-15,26121.1,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-11-15,3181.0,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-11-15,247842,Central Steel Plant,Fuel issue register
-lpg,2024-11-15,42911,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-11-15,191861,Central Steel Plant,Fuel issue register
-limestone,2024-11-15,9376.2,Central Steel Plant,Flux consumption log
-grid_electricity,2024-11-15,13925946,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-11-15,20911.2,Central Steel Plant,Steam meter reading
-bituminous_coal,2024-12-15,26491.9,Central Steel Plant,Weighbridge receipts
-natural_gas,2024-12-15,3233.2,Central Steel Plant,Gas utility invoice
-fuel_oil,2024-12-15,250024,Central Steel Plant,Fuel issue register
-lpg,2024-12-15,43750,Central Steel Plant,Cylinder purchase invoices
-diesel,2024-12-15,188707,Central Steel Plant,Fuel issue register
-limestone,2024-12-15,9760.5,Central Steel Plant,Flux consumption log
-grid_electricity,2024-12-15,14706060,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2024-12-15,21286.5,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-01-15,25986.3,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-01-15,3294.8,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-01-15,233451,Central Steel Plant,Fuel issue register
-lpg,2025-01-15,41751,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-01-15,192183,Central Steel Plant,Fuel issue register
-limestone,2025-01-15,9714.6,Central Steel Plant,Flux consumption log
-grid_electricity,2025-01-15,15520207,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-01-15,21213.0,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-02-15,25481.8,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-02-15,3190.1,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-02-15,235614,Central Steel Plant,Fuel issue register
-lpg,2025-02-15,42083,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-02-15,185252,Central Steel Plant,Fuel issue register
-limestone,2025-02-15,9478.8,Central Steel Plant,Flux consumption log
-grid_electricity,2025-02-15,14378582,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-02-15,20495.9,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-03-15,27621.9,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-03-15,3297.0,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-03-15,236971,Central Steel Plant,Fuel issue register
-lpg,2025-03-15,43012,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-03-15,184648,Central Steel Plant,Fuel issue register
-limestone,2025-03-15,9455.5,Central Steel Plant,Flux consumption log
-grid_electricity,2025-03-15,15374853,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-03-15,20521.1,Central Steel Plant,Steam meter reading
-refrigerant_r410a,2025-03-15,15,Central Steel Plant,Scheduled chiller service
-bituminous_coal,2025-04-15,26752.4,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-04-15,3309.1,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-04-15,230193,Central Steel Plant,Fuel issue register
-lpg,2025-04-15,43293,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-04-15,176586,Central Steel Plant,Fuel issue register
-limestone,2025-04-15,9241.4,Central Steel Plant,Flux consumption log
-grid_electricity,2025-04-15,14731253,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-04-15,20887.6,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-05-15,26617.7,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-05-15,3309.2,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-05-15,242902,Central Steel Plant,Fuel issue register
-lpg,2025-05-15,43649,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-05-15,186028,Central Steel Plant,Fuel issue register
-limestone,2025-05-15,9157.0,Central Steel Plant,Flux consumption log
-grid_electricity,2025-05-15,15094642,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-05-15,20062.2,Central Steel Plant,Steam meter reading
-refrigerant_r410a,2025-05-15,140,Central Steel Plant,Control-room chiller leak - compressor replaced
-bituminous_coal,2025-06-15,25200.4,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-06-15,3333.1,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-06-15,224998,Central Steel Plant,Fuel issue register
-lpg,2025-06-15,42783,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-06-15,177408,Central Steel Plant,Fuel issue register
-limestone,2025-06-15,9548.0,Central Steel Plant,Flux consumption log
-grid_electricity,2025-06-15,14686054,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-06-15,20105.5,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-07-15,25140.5,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-07-15,3035.1,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-07-15,209001,Central Steel Plant,Fuel issue register
-lpg,2025-07-15,39508,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-07-15,162475,Central Steel Plant,Fuel issue register
-limestone,2025-07-15,8542.7,Central Steel Plant,Flux consumption log
-grid_electricity,2025-07-15,14161806,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-07-15,18914.3,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-08-15,24749.0,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-08-15,3046.5,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-08-15,218957,Central Steel Plant,Fuel issue register
-lpg,2025-08-15,37528,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-08-15,160555,Central Steel Plant,Fuel issue register
-limestone,2025-08-15,8522.9,Central Steel Plant,Flux consumption log
-grid_electricity,2025-08-15,13577060,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-08-15,18255.5,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-09-15,25215.9,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-09-15,3252.0,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-09-15,234132,Central Steel Plant,Fuel issue register
-lpg,2025-09-15,41267,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-09-15,174872,Central Steel Plant,Fuel issue register
-limestone,2025-09-15,9020.6,Central Steel Plant,Flux consumption log
-grid_electricity,2025-09-15,14071946,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-09-15,19672.4,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-10-15,26918.3,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-10-15,3426.9,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-10-15,245565,Central Steel Plant,Fuel issue register
-lpg,2025-10-15,44530,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-10-15,187395,Central Steel Plant,Fuel issue register
-limestone,2025-10-15,9773.2,Central Steel Plant,Flux consumption log
-grid_electricity,2025-10-15,15702224,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-10-15,20677.8,Central Steel Plant,Steam meter reading
-bituminous_coal,2025-11-15,27055.1,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-11-15,3448.3,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-11-15,237761,Central Steel Plant,Fuel issue register
-lpg,2025-11-15,43505,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-11-15,184247,Central Steel Plant,Fuel issue register
-limestone,2025-11-15,9866.6,Central Steel Plant,Flux consumption log
-grid_electricity,2025-11-15,15170522,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-11-15,21097.9,Central Steel Plant,Steam meter reading
-refrigerant_r410a,2025-11-15,20,Central Steel Plant,Scheduled chiller service
-bituminous_coal,2025-12-15,27495.5,Central Steel Plant,Weighbridge receipts
-natural_gas,2025-12-15,3514.4,Central Steel Plant,Gas utility invoice
-fuel_oil,2025-12-15,255946,Central Steel Plant,Fuel issue register
-lpg,2025-12-15,44447,Central Steel Plant,Cylinder purchase invoices
-diesel,2025-12-15,193726,Central Steel Plant,Fuel issue register
-limestone,2025-12-15,9705.9,Central Steel Plant,Flux consumption log
-grid_electricity,2025-12-15,16156651,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2025-12-15,21278.6,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-01-15,26994.7,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-01-15,3494.7,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-01-15,208058,Central Steel Plant,Fuel issue register
-lpg,2026-01-15,44998,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-01-15,191641,Central Steel Plant,Fuel issue register
-limestone,2026-01-15,9634.7,Central Steel Plant,Flux consumption log
-grid_electricity,2026-01-15,16496740,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-01-15,20865.2,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-02-15,25142.6,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-02-15,3323.3,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-02-15,192309,Central Steel Plant,Fuel issue register
-lpg,2026-02-15,42632,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-02-15,185184,Central Steel Plant,Fuel issue register
-limestone,2026-02-15,9385.6,Central Steel Plant,Flux consumption log
-grid_electricity,2026-02-15,16325678,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-02-15,20357.4,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-03-15,27684.7,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-03-15,3734.0,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-03-15,204279,Central Steel Plant,Fuel issue register
-lpg,2026-03-15,44608,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-03-15,186190,Central Steel Plant,Fuel issue register
-limestone,2026-03-15,10006.3,Central Steel Plant,Flux consumption log
-grid_electricity,2026-03-15,17445120,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-03-15,22049.8,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-04-15,26249.2,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-04-15,3458.4,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-04-15,208523,Central Steel Plant,Fuel issue register
-lpg,2026-04-15,43214,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-04-15,177382,Central Steel Plant,Fuel issue register
-limestone,2026-04-15,9511.1,Central Steel Plant,Flux consumption log
-grid_electricity,2026-04-15,16483749,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-04-15,19909.8,Central Steel Plant,Steam meter reading
-refrigerant_r410a,2026-04-15,16,Central Steel Plant,Scheduled chiller service
-bituminous_coal,2026-05-15,25179.7,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-05-15,3427.9,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-05-15,209548,Central Steel Plant,Fuel issue register
-lpg,2026-05-15,43403,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-05-15,176716,Central Steel Plant,Fuel issue register
-limestone,2026-05-15,9561.0,Central Steel Plant,Flux consumption log
-grid_electricity,2026-05-15,15754764,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-05-15,20323.4,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-06-15,26491.9,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-06-15,3612.8,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-06-15,200393,Central Steel Plant,Fuel issue register
-lpg,2026-06-15,41953,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-06-15,186632,Central Steel Plant,Fuel issue register
-limestone,2026-06-15,9461.2,Central Steel Plant,Flux consumption log
-grid_electricity,2026-06-15,16519245,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-06-15,19986.9,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-07-15,23991.7,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-07-15,3097.5,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-07-15,190011,Central Steel Plant,Fuel issue register
-lpg,2026-07-15,38127,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-07-15,172999,Central Steel Plant,Fuel issue register
-limestone,2026-07-15,8649.5,Central Steel Plant,Flux consumption log
-grid_electricity,2026-07-15,15041681,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-07-15,19365.0,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-08-15,24326.0,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-08-15,3130.2,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-08-15,179498,Central Steel Plant,Fuel issue register
-lpg,2026-08-15,39460,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-08-15,163546,Central Steel Plant,Fuel issue register
-limestone,2026-08-15,8610.2,Central Steel Plant,Flux consumption log
-grid_electricity,2026-08-15,14787932,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-08-15,19065.4,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-09-15,25333.1,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-09-15,3331.7,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-09-15,203768,Central Steel Plant,Fuel issue register
-lpg,2026-09-15,41683,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-09-15,184650,Central Steel Plant,Fuel issue register
-limestone,2026-09-15,9284.2,Central Steel Plant,Flux consumption log
-grid_electricity,2026-09-15,15993559,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-09-15,19885.6,Central Steel Plant,Steam meter reading
-refrigerant_r410a,2026-09-15,24,Central Steel Plant,Scheduled chiller service
-bituminous_coal,2026-10-15,27177.6,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-10-15,3585.1,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-10-15,206797,Central Steel Plant,Fuel issue register
-lpg,2026-10-15,42608,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-10-15,189278,Central Steel Plant,Fuel issue register
-limestone,2026-10-15,10074.1,Central Steel Plant,Flux consumption log
-grid_electricity,2026-10-15,16744964,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-10-15,20886.5,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-11-15,27499.6,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-11-15,3527.1,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-11-15,205309,Central Steel Plant,Fuel issue register
-lpg,2026-11-15,42783,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-11-15,195588,Central Steel Plant,Fuel issue register
-limestone,2026-11-15,10029.7,Central Steel Plant,Flux consumption log
-grid_electricity,2026-11-15,17178159,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-11-15,20962.5,Central Steel Plant,Steam meter reading
-bituminous_coal,2026-12-15,27885.6,Central Steel Plant,Weighbridge receipts
-natural_gas,2026-12-15,3762.0,Central Steel Plant,Gas utility invoice
-fuel_oil,2026-12-15,222401,Central Steel Plant,Fuel issue register
-lpg,2026-12-15,45964,Central Steel Plant,Cylinder purchase invoices
-diesel,2026-12-15,198359,Central Steel Plant,Fuel issue register
-limestone,2026-12-15,10173.6,Central Steel Plant,Flux consumption log
-grid_electricity,2026-12-15,17447973,Central Steel Plant,DISCOM monthly bill
-purchased_steam,2026-12-15,22137.1,Central Steel Plant,Steam meter reading
+bituminous_coal,2024-01-15,25937.1,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-01-15,3311.2,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-01-15,257184,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-01-15,42089,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-01-15,183758,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-01-15,9263.4,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-01-15,14470883,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-01-15,20377.6,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-02-15,25229.4,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-02-15,3187.4,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-02-15,243322,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-02-15,40491,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-02-15,183751,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-02-15,8626.9,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-02-15,13970024,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-02-15,19827.4,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-03-15,27554.0,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-03-15,3463.4,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-03-15,270620,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-03-15,43572,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-03-15,191499,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-03-15,9451.5,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-03-15,14954762,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-03-15,20708.3,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-04-15,25509.5,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-04-15,3086.2,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-04-15,243497,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-04-15,39491,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-04-15,174057,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-04-15,9168.7,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-04-15,13506046,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-04-15,19303.2,Central Steel Plant - Utilities (WDU),Steam meter reading
+refrigerant_r410a,2024-04-15,18,Central Steel Plant - Admin Buildings,Scheduled chiller service
+bituminous_coal,2024-05-15,26903.6,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-05-15,3112.5,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-05-15,245966,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-05-15,41108,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-05-15,179808,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-05-15,9086.9,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-05-15,13983341,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-05-15,19843.7,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-06-15,25009.6,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-06-15,3118.6,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-06-15,235222,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-06-15,39229,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-06-15,177546,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-06-15,8900.3,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-06-15,13395426,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-06-15,20018.6,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-07-15,24461.8,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-07-15,2953.2,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-07-15,230281,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-07-15,35806,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-07-15,169533,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-07-15,8251.3,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-07-15,12265456,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-07-15,19096.9,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-08-15,23680.2,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-08-15,2851.6,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-08-15,220770,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-08-15,36029,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-08-15,161291,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-08-15,8334.2,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-08-15,12823101,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-08-15,18437.4,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-09-15,25534.4,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-09-15,3092.4,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-09-15,244152,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-09-15,39411,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-09-15,182748,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-09-15,8840.4,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-09-15,13535492,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-09-15,19840.0,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-10-15,25707.9,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-10-15,3321.2,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-10-15,246662,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-10-15,41772,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-10-15,187711,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-10-15,8769.8,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-10-15,14558358,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-10-15,20768.0,Central Steel Plant - Utilities (WDU),Steam meter reading
+refrigerant_r410a,2024-10-15,22,Central Steel Plant - Admin Buildings,Scheduled chiller service
+bituminous_coal,2024-11-15,26121.1,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-11-15,3181.0,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-11-15,247842,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-11-15,42911,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-11-15,191861,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-11-15,9376.2,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-11-15,13925946,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-11-15,20911.2,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2024-12-15,26491.9,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2024-12-15,3233.2,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2024-12-15,250024,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2024-12-15,43750,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2024-12-15,188707,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2024-12-15,9760.5,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2024-12-15,14706060,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2024-12-15,21286.5,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-01-15,25986.3,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-01-15,3294.8,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-01-15,233451,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-01-15,41751,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-01-15,192183,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-01-15,9714.6,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-01-15,15520207,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-01-15,21213.0,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-02-15,25481.8,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-02-15,3190.1,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-02-15,235614,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-02-15,42083,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-02-15,185252,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-02-15,9478.8,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-02-15,14378582,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-02-15,20495.9,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-03-15,27621.9,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-03-15,3297.0,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-03-15,236971,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-03-15,43012,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-03-15,184648,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-03-15,9455.5,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-03-15,15374853,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-03-15,20521.1,Central Steel Plant - Utilities (WDU),Steam meter reading
+refrigerant_r410a,2025-03-15,15,Central Steel Plant - Admin Buildings,Scheduled chiller service
+bituminous_coal,2025-04-15,26752.4,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-04-15,3309.1,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-04-15,230193,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-04-15,43293,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-04-15,176586,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-04-15,9241.4,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-04-15,14731253,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-04-15,20887.6,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-05-15,26617.7,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-05-15,3309.2,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-05-15,242902,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-05-15,43649,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-05-15,186028,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-05-15,9157.0,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-05-15,15094642,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-05-15,20062.2,Central Steel Plant - Utilities (WDU),Steam meter reading
+refrigerant_r410a,2025-05-15,140,Central Steel Plant - Admin Buildings,Control-room chiller leak - compressor replaced
+bituminous_coal,2025-06-15,25200.4,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-06-15,3333.1,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-06-15,224998,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-06-15,42783,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-06-15,177408,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-06-15,9548.0,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-06-15,14686054,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-06-15,20105.5,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-07-15,25140.5,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-07-15,3035.1,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-07-15,209001,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-07-15,39508,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-07-15,162475,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-07-15,8542.7,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-07-15,14161806,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-07-15,18914.3,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-08-15,24749.0,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-08-15,3046.5,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-08-15,218957,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-08-15,37528,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-08-15,160555,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-08-15,8522.9,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-08-15,13577060,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-08-15,18255.5,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-09-15,25215.9,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-09-15,3252.0,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-09-15,234132,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-09-15,41267,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-09-15,174872,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-09-15,9020.6,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-09-15,14071946,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-09-15,19672.4,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-10-15,26918.3,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-10-15,3426.9,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-10-15,245565,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-10-15,44530,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-10-15,187395,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-10-15,9773.2,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-10-15,15702224,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-10-15,20677.8,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2025-11-15,27055.1,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-11-15,3448.3,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-11-15,237761,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-11-15,43505,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-11-15,184247,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-11-15,9866.6,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-11-15,15170522,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-11-15,21097.9,Central Steel Plant - Utilities (WDU),Steam meter reading
+refrigerant_r410a,2025-11-15,20,Central Steel Plant - Admin Buildings,Scheduled chiller service
+bituminous_coal,2025-12-15,27495.5,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2025-12-15,3514.4,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2025-12-15,255946,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2025-12-15,44447,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2025-12-15,193726,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2025-12-15,9705.9,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2025-12-15,16156651,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2025-12-15,21278.6,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-01-15,26994.7,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-01-15,3494.7,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-01-15,208058,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-01-15,44998,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-01-15,191641,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-01-15,9634.7,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-01-15,16496740,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-01-15,20865.2,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-02-15,25142.6,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-02-15,3323.3,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-02-15,192309,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-02-15,42632,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-02-15,185184,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-02-15,9385.6,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-02-15,16325678,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-02-15,20357.4,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-03-15,27684.7,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-03-15,3734.0,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-03-15,204279,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-03-15,44608,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-03-15,186190,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-03-15,10006.3,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-03-15,17445120,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-03-15,22049.8,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-04-15,26249.2,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-04-15,3458.4,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-04-15,208523,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-04-15,43214,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-04-15,177382,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-04-15,9511.1,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-04-15,16483749,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-04-15,19909.8,Central Steel Plant - Utilities (WDU),Steam meter reading
+refrigerant_r410a,2026-04-15,16,Central Steel Plant - Admin Buildings,Scheduled chiller service
+bituminous_coal,2026-05-15,25179.7,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-05-15,3427.9,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-05-15,209548,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-05-15,43403,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-05-15,176716,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-05-15,9561.0,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-05-15,15754764,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-05-15,20323.4,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-06-15,26491.9,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-06-15,3612.8,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-06-15,200393,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-06-15,41953,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-06-15,186632,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-06-15,9461.2,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-06-15,16519245,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-06-15,19986.9,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-07-15,23991.7,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-07-15,3097.5,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-07-15,190011,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-07-15,38127,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-07-15,172999,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-07-15,8649.5,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-07-15,15041681,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-07-15,19365.0,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-08-15,24326.0,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-08-15,3130.2,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-08-15,179498,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-08-15,39460,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-08-15,163546,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-08-15,8610.2,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-08-15,14787932,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-08-15,19065.4,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-09-15,25333.1,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-09-15,3331.7,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-09-15,203768,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-09-15,41683,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-09-15,184650,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-09-15,9284.2,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-09-15,15993559,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-09-15,19885.6,Central Steel Plant - Utilities (WDU),Steam meter reading
+refrigerant_r410a,2026-09-15,24,Central Steel Plant - Admin Buildings,Scheduled chiller service
+bituminous_coal,2026-10-15,27177.6,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-10-15,3585.1,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-10-15,206797,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-10-15,42608,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-10-15,189278,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-10-15,10074.1,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-10-15,16744964,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-10-15,20886.5,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-11-15,27499.6,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-11-15,3527.1,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-11-15,205309,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-11-15,42783,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-11-15,195588,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-11-15,10029.7,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-11-15,17178159,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-11-15,20962.5,Central Steel Plant - Utilities (WDU),Steam meter reading
+bituminous_coal,2026-12-15,27885.6,Central Steel Plant - DRI,Weighbridge receipts
+natural_gas,2026-12-15,3762.0,Central Steel Plant - Pellet Plant,Gas utility invoice
+fuel_oil,2026-12-15,222401,Central Steel Plant - Rolling Mill,Fuel issue register
+lpg,2026-12-15,45964,Central Steel Plant - SMS,Cylinder purchase invoices
+diesel,2026-12-15,198359,Central Steel Plant - Pellet Plant,Fuel issue register
+limestone,2026-12-15,10173.6,Central Steel Plant - Pellet Plant,Flux consumption log
+grid_electricity,2026-12-15,17447973,Central Steel Plant - EAF,DISCOM monthly bill
+purchased_steam,2026-12-15,22137.1,Central Steel Plant - Utilities (WDU),Steam meter reading
