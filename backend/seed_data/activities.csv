@@ -1,0 +1,10 @@
+code,name,scope,category,unit,description
+bituminous_coal,Bituminous Coal,1,Stationary Combustion,t,Coal fired in the DRI kilns and captive boilers
+natural_gas,Natural Gas,1,Stationary Combustion,kNm3,Reheating furnaces and pellet-plant burners
+fuel_oil,Furnace Oil (HFO),1,Stationary Combustion,L,Back-up firing in the rolling-mill furnaces
+lpg,LPG,1,Stationary Combustion,kg,Gas cutting in the SMS and the canteen
+diesel,Diesel,1,Mobile Combustion,L,"In-plant dumpers, loaders and locomotives"
+limestone,Limestone (calcination),1,Process Emissions,t,CO2 released when limestone flux is calcined in the furnace
+refrigerant_r410a,Refrigerant R-410A,1,Fugitive Emissions,kg,Top-ups for control-room chillers and HVAC units
+grid_electricity,Grid Electricity,2,Purchased Electricity,kWh,Electricity drawn from the state grid (location-based method)
+purchased_steam,Purchased Steam,2,Purchased Heat & Steam,GJ,Process steam imported from the neighbouring plant

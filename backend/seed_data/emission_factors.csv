@@ -1,0 +1,32 @@
+activity_code,version,co2e_per_unit,unit,source,valid_from,valid_to,notes
+bituminous_coal,1,2441.0,kgCO2e/t,IPCC 2006 Guidelines - default NCV and carbon content,2022-01-01,2023-12-31,Expired - replaced by lab analysis of the coal actually supplied
+bituminous_coal,2,2386.0,kgCO2e/t,Supplier coal lab analysis - contract A,2024-01-01,2025-06-30,Expired - coal supplier changed mid-year
+bituminous_coal,3,2352.4,kgCO2e/t,Supplier coal lab analysis - contract B,2025-07-01,,
+natural_gas,1,1990.2,kgCO2e/kNm3,DEFRA GHG Conversion Factors 2022,2022-01-01,2022-12-31,
+natural_gas,2,1986.5,kgCO2e/kNm3,DEFRA GHG Conversion Factors 2023,2023-01-01,2023-12-31,
+natural_gas,3,1983.1,kgCO2e/kNm3,DEFRA GHG Conversion Factors 2024,2024-01-01,2024-12-31,
+natural_gas,4,1981.4,kgCO2e/kNm3,DEFRA GHG Conversion Factors 2025,2025-01-01,2025-12-31,
+natural_gas,5,1979.0,kgCO2e/kNm3,DEFRA GHG Conversion Factors 2026,2026-01-01,,
+fuel_oil,1,3.1797,kgCO2e/L,DEFRA GHG Conversion Factors 2022,2022-01-01,2022-12-31,
+fuel_oil,2,3.1791,kgCO2e/L,DEFRA GHG Conversion Factors 2023,2023-01-01,2023-12-31,
+fuel_oil,3,3.1749,kgCO2e/L,DEFRA GHG Conversion Factors 2024,2024-01-01,2024-12-31,
+fuel_oil,4,3.1740,kgCO2e/L,DEFRA GHG Conversion Factors 2025,2025-01-01,,No change published for 2026 - 2025 value still applies
+lpg,1,2.9397,kgCO2e/kg,DEFRA GHG Conversion Factors 2022,2022-01-01,2022-12-31,
+lpg,2,2.9390,kgCO2e/kg,DEFRA GHG Conversion Factors 2023,2023-01-01,2023-12-31,
+lpg,3,2.9375,kgCO2e/kg,DEFRA GHG Conversion Factors 2024,2024-01-01,,
+diesel,1,2.7055,kgCO2e/L,DEFRA GHG Conversion Factors 2022 (100% mineral diesel),2022-01-01,2022-12-31,
+diesel,2,2.6870,kgCO2e/L,DEFRA GHG Conversion Factors 2023 (100% mineral diesel),2023-01-01,2023-12-31,
+diesel,3,2.6676,kgCO2e/L,DEFRA GHG Conversion Factors 2024 (100% mineral diesel),2024-01-01,2024-12-31,
+diesel,4,2.6610,kgCO2e/L,DEFRA GHG Conversion Factors 2025 (100% mineral diesel),2025-01-01,2025-12-31,
+diesel,5,2.6580,kgCO2e/L,DEFRA GHG Conversion Factors 2026 (100% mineral diesel),2026-01-01,,
+limestone,1,440.0,kgCO2e/t,IPCC 2006 Vol.3 Ch.2 - CaCO3 calcination (stoichiometric),2022-01-01,,Chemistry doesn't change - single version
+refrigerant_r410a,1,2088,kgCO2e/kg,IPCC AR4 GWP-100,2022-01-01,2023-12-31,Expired - reporting moved to AR5 GWPs
+refrigerant_r410a,2,1924,kgCO2e/kg,IPCC AR5 GWP-100,2024-01-01,2025-12-31,Expired - reporting moved to AR6 GWPs
+refrigerant_r410a,3,2256,kgCO2e/kg,IPCC AR6 GWP-100,2026-01-01,,
+grid_electricity,1,0.715,kgCO2e/kWh,CEA CO2 Baseline Database - FY2022-23 grid average,2022-04-01,2023-03-31,Indian grid factors follow the April-March financial year
+grid_electricity,2,0.716,kgCO2e/kWh,CEA CO2 Baseline Database - FY2023-24 grid average,2023-04-01,2024-03-31,
+grid_electricity,3,0.727,kgCO2e/kWh,CEA CO2 Baseline Database - FY2024-25 grid average,2024-04-01,2025-03-31,
+grid_electricity,4,0.710,kgCO2e/kWh,CEA CO2 Baseline Database - FY2025-26 grid average,2025-04-01,2026-03-31,
+grid_electricity,5,0.698,kgCO2e/kWh,CEA CO2 Baseline Database - FY2026-27 grid average,2026-04-01,,
+purchased_steam,1,70.1,kgCO2e/GJ,Supplier declaration - coal-fired boilers,2022-01-01,2024-03-31,Expired - supplier converted its boilers to natural gas
+purchased_steam,2,66.6,kgCO2e/GJ,Supplier declaration - gas-fired boilers,2024-04-01,,

@@ -1,0 +1,73 @@
+metric_date,metric_name,value,unit,aggregation
+2024-01-31,Tons of Steel Produced,45818,t,sum
+2024-01-31,Employees,3151,employee,average
+2024-02-29,Tons of Steel Produced,44172,t,sum
+2024-02-29,Employees,3154,employee,average
+2024-03-31,Tons of Steel Produced,47387,t,sum
+2024-03-31,Employees,3158,employee,average
+2024-04-30,Tons of Steel Produced,44533,t,sum
+2024-04-30,Employees,3170,employee,average
+2024-05-31,Tons of Steel Produced,44701,t,sum
+2024-05-31,Employees,3166,employee,average
+2024-06-30,Tons of Steel Produced,44050,t,sum
+2024-06-30,Employees,3179,employee,average
+2024-07-31,Tons of Steel Produced,40991,t,sum
+2024-07-31,Employees,3192,employee,average
+2024-08-31,Tons of Steel Produced,41031,t,sum
+2024-08-31,Employees,3188,employee,average
+2024-09-30,Tons of Steel Produced,45104,t,sum
+2024-09-30,Employees,3203,employee,average
+2024-10-31,Tons of Steel Produced,45503,t,sum
+2024-10-31,Employees,3208,employee,average
+2024-11-30,Tons of Steel Produced,46454,t,sum
+2024-11-30,Employees,3204,employee,average
+2024-12-31,Tons of Steel Produced,46945,t,sum
+2024-12-31,Employees,3213,employee,average
+2025-01-31,Tons of Steel Produced,47908,t,sum
+2025-01-31,Employees,3224,employee,average
+2025-02-28,Tons of Steel Produced,46262,t,sum
+2025-02-28,Employees,3234,employee,average
+2025-03-31,Tons of Steel Produced,48522,t,sum
+2025-03-31,Employees,3239,employee,average
+2025-04-30,Tons of Steel Produced,46338,t,sum
+2025-04-30,Employees,3232,employee,average
+2025-05-31,Tons of Steel Produced,47074,t,sum
+2025-05-31,Employees,3238,employee,average
+2025-06-30,Tons of Steel Produced,46201,t,sum
+2025-06-30,Employees,3257,employee,average
+2025-07-31,Tons of Steel Produced,42969,t,sum
+2025-07-31,Employees,3263,employee,average
+2025-08-31,Tons of Steel Produced,42467,t,sum
+2025-08-31,Employees,3269,employee,average
+2025-09-30,Tons of Steel Produced,46095,t,sum
+2025-09-30,Employees,3275,employee,average
+2025-10-31,Tons of Steel Produced,47851,t,sum
+2025-10-31,Employees,3281,employee,average
+2025-11-30,Tons of Steel Produced,48254,t,sum
+2025-11-30,Employees,3277,employee,average
+2025-12-31,Tons of Steel Produced,49511,t,sum
+2025-12-31,Employees,3289,employee,average
+2026-01-31,Tons of Steel Produced,49388,t,sum
+2026-01-31,Employees,3290,employee,average
+2026-02-28,Tons of Steel Produced,46976,t,sum
+2026-02-28,Employees,3308,employee,average
+2026-03-31,Tons of Steel Produced,50240,t,sum
+2026-03-31,Employees,3300,employee,average
+2026-04-30,Tons of Steel Produced,47954,t,sum
+2026-04-30,Employees,3312,employee,average
+2026-05-31,Tons of Steel Produced,48050,t,sum
+2026-05-31,Employees,3318,employee,average
+2026-06-30,Tons of Steel Produced,48337,t,sum
+2026-06-30,Employees,3328,employee,average
+2026-07-31,Tons of Steel Produced,44184,t,sum
+2026-07-31,Employees,3326,employee,average
+2026-08-31,Tons of Steel Produced,44426,t,sum
+2026-08-31,Employees,3332,employee,average
+2026-09-30,Tons of Steel Produced,47060,t,sum
+2026-09-30,Employees,3345,employee,average
+2026-10-31,Tons of Steel Produced,49780,t,sum
+2026-10-31,Employees,3355,employee,average
+2026-11-30,Tons of Steel Produced,50436,t,sum
+2026-11-30,Employees,3356,employee,average
+2026-12-31,Tons of Steel Produced,51530,t,sum
+2026-12-31,Employees,3358,employee,average
